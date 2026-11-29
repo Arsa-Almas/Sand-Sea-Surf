@@ -4,3 +4,7 @@ node_modules/
 Thumbs.db
 *.log
 .env
+tools/scratch/
+test-results/
+playwright-report/
+tests/.auth/

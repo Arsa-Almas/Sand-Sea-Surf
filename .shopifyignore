@@ -1,0 +1,9 @@
+tools/**
+tests/**
+node_modules/**
+package.json
+package-lock.json
+playwright.config.*
+test-results/**
+playwright-report/**
+*.md
