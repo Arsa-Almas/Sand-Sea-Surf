@@ -8,3 +8,13 @@ tools/scratch/
 test-results/
 playwright-report/
 tests/.auth/
+
+# Repo holds theme code only; local tooling/docs stay on disk but untracked
+*.md
+tests/
+tools/
+package.json
+package-lock.json
+playwright.config.mjs
+shopify.theme.toml
+.shopifyignore
