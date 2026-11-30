@@ -18,3 +18,4 @@ package-lock.json
 playwright.config.mjs
 shopify.theme.toml
 .shopifyignore
+.claude/
