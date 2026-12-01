@@ -1,0 +1,217 @@
+{% doc %}
+  Sand Sea & Surf product card: rounded image with second image on hover, status badges, title,
+  price (with compare-at), colour count and a "Choose options" / "View" call to action.
+  Renders its own styles, so it can be used from any section.
+
+  @param {product} product - The product to show
+  @param {string} [sizes] - `sizes` attribute for the image (default suits a 4-up grid)
+  @param {boolean} [eager] - Load the image eagerly (above the fold)
+  @param {string} [ratio] - CSS aspect-ratio for the media (default "4 / 5")
+
+  @example
+  {% render 'sss-product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+{% enddoc %}
+
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 1200px) 320px, (min-width: 750px) 33vw, 60vw'
+  assign ratio = ratio | default: '4 / 5'
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+
+  assign colour_option = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'colour' or option_name == 'color'
+      assign colour_option = option
+    endif
+  endfor
+
+  assign second_image = nil
+  if product.media.size > 1
+    assign second_image = product.media[1]
+  endif
+
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+
+<article class="sss-card">
+  <a class="sss-card__link" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    <div class="sss-card__media" style="--sss-ratio: {{ ratio }};">
+      {%- if product.featured_media -%}
+        {{
+          product.featured_media
+          | image_url: width: 900
+          | image_tag:
+            class: 'sss-card__img',
+            widths: '360, 540, 720, 900',
+            sizes: sizes,
+            loading: loading,
+            alt: product.featured_media.alt
+            | default: product.title
+        }}
+        {%- if second_image -%}
+          {{
+            second_image
+            | image_url: width: 900
+            | image_tag:
+              class: 'sss-card__img sss-card__img--hover',
+              widths: '360, 540, 720, 900',
+              sizes: sizes,
+              loading: 'lazy',
+              alt: ''
+          }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'sss-card__img sss-card__placeholder' }}
+      {%- endif -%}
+
+      <div class="sss-card__badges">
+        {%- if product.available == false -%}
+          <span class="sss-badge sss-badge--dark">{{ 'sss.card.sold_out' | t }}</span>
+        {%- elsif on_sale -%}
+          <span class="sss-badge sss-badge--sale">{{ 'sss.card.sale' | t }}</span>
+        {%- endif -%}
+      </div>
+
+      <span class="sss-card__cta" aria-hidden="true">
+        {%- if product.has_only_default_variant -%}
+          {{ 'sss.card.view' | t }}
+        {%- else -%}
+          {{ 'sss.card.choose_options' | t }}
+        {%- endif -%}
+      </span>
+    </div>
+
+    <div class="sss-card__info">
+      <h3 class="sss-card__title">{{ product.title | escape }}</h3>
+      <p class="sss-card__price">
+        {%- if product.price_varies -%}
+          {%- assign min_price = product.price_min | money -%}
+          {{ 'sss.card.from' | t: price: min_price }}
+        {%- else -%}
+          {{ product.price | money }}
+        {%- endif -%}
+        {%- if on_sale -%}
+          <s class="sss-card__compare">
+            <span class="visually-hidden-sss">{{ 'sss.card.regular_price' | t }}</span>
+            {{- product.compare_at_price | money -}}
+          </s>
+        {%- endif -%}
+      </p>
+      {%- if colour_option and colour_option.values.size > 1 -%}
+        <p class="sss-card__meta">{{ 'sss.card.colours' | t: count: colour_option.values.size }}</p>
+      {%- endif -%}
+    </div>
+  </a>
+</article>
+
+{% stylesheet %}
+  .sss-card { position: relative; min-width: 0; }
+
+  .sss-card__link { display: block; color: inherit; text-decoration: none; }
+  .sss-card__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: var(--sss-radius); }
+
+  .sss-card__media {
+    position: relative;
+    aspect-ratio: var(--sss-ratio, 4 / 5);
+    overflow: hidden;
+    border-radius: var(--sss-radius);
+    background: var(--sss-sand);
+  }
+
+  .sss-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease, transform 0.8s var(--sss-ease);
+  }
+
+  .sss-card__img--hover { opacity: 0; }
+
+  @media (hover: hover) {
+    .sss-card__link:hover .sss-card__img { transform: scale(1.03); }
+    .sss-card__link:hover .sss-card__img--hover { opacity: 1; }
+  }
+
+  .sss-card__badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; z-index: 1; }
+
+  .sss-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: var(--sss-pill);
+    background: var(--sss-cream);
+    color: var(--sss-navy);
+    font-family: var(--font-subheading--family);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sss-badge--dark { background: var(--sss-navy); color: var(--sss-cream); }
+  .sss-badge--sale { background: #b5462f; color: #fff; }
+
+  .sss-card__cta {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    border-radius: var(--sss-pill);
+    background: rgb(250 247 241 / 0.94);
+    color: var(--sss-navy);
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s var(--sss-ease);
+  }
+
+  @media (hover: hover) {
+    .sss-card__link:hover .sss-card__cta,
+    .sss-card__link:focus-visible .sss-card__cta { opacity: 1; transform: none; }
+  }
+
+  .sss-card__info { padding-top: 14px; }
+
+  .sss-card__title {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .sss-card__price {
+    display: flex;
+    gap: 8px;
+    margin: 6px 0 0;
+    font-size: 0.9375rem;
+    color: var(--sss-muted, inherit);
+  }
+
+  .sss-card__compare { opacity: 0.7; }
+
+  .sss-card__meta {
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    color: var(--sss-muted, inherit);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sss-card__img, .sss-card__cta { transition: none; }
+  }
+{% endstylesheet %}

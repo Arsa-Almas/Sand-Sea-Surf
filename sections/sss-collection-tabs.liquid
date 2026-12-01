@@ -1,0 +1,213 @@
+{% comment %}
+  Section contract.
+  Tabbed product carousels: each "Tab" block shows one collection as a horizontal, arrow-controlled track
+  of sss product cards. With a single tab the tab list is hidden and it acts as a plain carousel.
+  @example
+  <!-- Homepage "Shop the range": tabs for Hoodies, Fleeces, Footwear -->
+{% endcomment %}
+
+{%- liquid
+  assign tab_blocks = section.blocks | where: 'type', 'tab'
+  assign limit = section.settings.products_to_show
+-%}
+
+<div
+  class="sss-section sss-scheme--{{ section.settings.scheme }} sss-tabs-section"
+  style="--sss-pad-top: {{ section.settings.padding_top }}px; --sss-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <sss-tabs class="sss-container">
+    <div class="sss-section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="sss-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="sss-heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+
+      {%- if tab_blocks.size > 1 -%}
+        {%- assign tablist_label = 'sss.carousel.products' | t -%}
+        <div class="sss-tabs__list" role="tablist" aria-label="{{ section.settings.heading | default: tablist_label | escape }}">
+          {%- for block in tab_blocks -%}
+            <button
+              type="button"
+              role="tab"
+              class="sss-tabs__tab"
+              id="SssTab-{{ block.id }}"
+              aria-controls="SssPanel-{{ block.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.label | default: block.settings.collection.title | escape }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- for block in tab_blocks -%}
+      {%- assign collection = block.settings.collection -%}
+      <div
+        class="sss-tabs__panel"
+        id="SssPanel-{{ block.id }}"
+        {% if tab_blocks.size > 1 %}
+          role="tabpanel" aria-labelledby="SssTab-{{ block.id }}"
+        {% endif %}
+        {% unless forloop.first %}
+          hidden
+        {% endunless %}
+      >
+        <sss-scroller class="sss-scroller">
+          <ul class="sss-scroller__track" data-sss-track role="list">
+            {%- if collection != blank -%}
+              {%- for product in collection.products limit: limit -%}
+                <li class="sss-scroller__item">
+                  {% render 'sss-product-card', product: product %}
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..4) -%}
+                <li class="sss-scroller__item">
+                  <div class="sss-card__media">{{ 'product-apparel-1' | placeholder_svg_tag: 'sss-card__img' }}</div>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+
+          <div class="sss-scroller__footer">
+            {%- if collection != blank and block.settings.show_link -%}
+              <a class="sss-link-arrow" href="{{ collection.url }}">
+                {{- block.settings.link_label | default: collection.title | escape -}}
+                {% render 'sss-icon', name: 'arrow-right', size: 16 %}
+              </a>
+            {%- else -%}
+              <span></span>
+            {%- endif -%}
+            <div class="sss-scroller__nav">
+              <button type="button" class="sss-icon-button" data-sss-prev aria-label="{{ 'sss.carousel.previous' | t }}">
+                {% render 'sss-icon', name: 'chevron-left' %}
+              </button>
+              <button type="button" class="sss-icon-button" data-sss-next aria-label="{{ 'sss.carousel.next' | t }}">
+                {% render 'sss-icon', name: 'chevron-right' %}
+              </button>
+            </div>
+          </div>
+        </sss-scroller>
+      </div>
+    {%- endfor -%}
+  </sss-tabs>
+</div>
+
+<script src="{{ 'sss-components.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  .sss-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sss-tabs__tab {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--sss-line);
+    border-radius: var(--sss-pill);
+    background: transparent;
+    color: var(--sss-fg);
+    font-family: var(--font-subheading--family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .sss-tabs__tab:hover { border-color: var(--sss-fg); }
+  .sss-tabs__tab[aria-selected='true'] { background: var(--sss-fg); color: var(--sss-bg); border-color: var(--sss-fg); }
+  .sss-tabs__tab:focus-visible { outline: 2px solid var(--sss-fg); outline-offset: 2px; }
+
+  .sss-scroller__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(240px, calc((100% - 3 * 16px) / 4));
+    gap: 16px;
+    margin: 0;
+    padding: 0 0 4px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .sss-scroller__track::-webkit-scrollbar { display: none; }
+  .sss-scroller__item { scroll-snap-align: start; min-width: 0; }
+
+  @media (max-width: 989px) {
+    .sss-scroller__track { grid-auto-columns: minmax(220px, 42%); }
+  }
+
+  @media (max-width: 599px) {
+    .sss-scroller__track { grid-auto-columns: 72%; gap: 12px; }
+  }
+
+  .sss-scroller__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .sss-scroller__nav { display: flex; gap: 8px; }
+  .sss-scroller:not([data-overflowing]) .sss-scroller__nav { visibility: hidden; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS collection tabs",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop the range" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Bestsellers" },
+    { "type": "range", "id": "products_to_show", "label": "Products per tab", "min": 2, "max": 16, "step": 1, "default": 8 },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "cream",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "white", "label": "White" },
+        { "value": "sand", "label": "Sand" },
+        { "value": "navy", "label": "Navy" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Tab label", "info": "Defaults to the collection title" },
+        { "type": "checkbox", "id": "show_link", "label": "Show link to collection", "default": true },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "SSS collection tabs",
+      "blocks": [
+        { "type": "tab" },
+        { "type": "tab" }
+      ]
+    }
+  ]
+}
+{% endschema %}

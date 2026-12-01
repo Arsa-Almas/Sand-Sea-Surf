@@ -1,0 +1,209 @@
+{% doc %}
+  Sand Sea & Surf brand layer: design tokens, colour schemes and shared utilities used by every `sss-*`
+  section, plus light refinements of Horizon's header, product cards and buttons. Rendered once in the
+  layout head after Horizon's own variables, so it can read them.
+
+  @example
+  {% render 'sss-base' %}
+{% enddoc %}
+
+{% style %}
+  :root {
+    --sss-cream: {{ settings.color_palette.background }};
+    --sss-navy: {{ settings.color_palette.foreground }};
+    --sss-slate: {{ settings.color_palette.color1 }};
+    --sss-sand: {{ settings.color_palette.color2 }};
+    --sss-white: #ffffff;
+    --sss-sea: #4e7d6b;
+    --sss-radius: 14px;
+    --sss-radius-sm: 8px;
+    --sss-pill: 999px;
+    --sss-shadow: 0 1px 2px rgb(15 42 58 / 0.06), 0 8px 24px rgb(15 42 58 / 0.08);
+    --sss-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --sss-section-space: clamp(56px, 7vw, 104px);
+  }
+{% endstyle %}
+
+{% stylesheet %}
+  /* ---------- Colour schemes for sss-* sections ---------- */
+  .sss-scheme--cream { --sss-bg: var(--sss-cream); --sss-fg: var(--sss-navy); --sss-muted: var(--sss-slate); --sss-line: var(--sss-sand); --sss-card: var(--sss-white); }
+  .sss-scheme--white { --sss-bg: var(--sss-white); --sss-fg: var(--sss-navy); --sss-muted: var(--sss-slate); --sss-line: var(--sss-sand); --sss-card: var(--sss-cream); }
+  .sss-scheme--sand { --sss-bg: var(--sss-sand); --sss-fg: var(--sss-navy); --sss-muted: var(--sss-slate); --sss-line: rgb(15 42 58 / 0.15); --sss-card: var(--sss-cream); }
+  .sss-scheme--navy { --sss-bg: var(--sss-navy); --sss-fg: var(--sss-cream); --sss-muted: rgb(250 247 241 / 0.72); --sss-line: rgb(250 247 241 / 0.18); --sss-card: rgb(250 247 241 / 0.06); }
+
+  .sss-section {
+    background: var(--sss-bg);
+    color: var(--sss-fg);
+    padding-block: var(--sss-pad-top, var(--sss-section-space)) var(--sss-pad-bottom, var(--sss-section-space));
+  }
+
+  /* custom elements are inline by default */
+  sss-tabs,
+  sss-scroller { display: block; }
+
+  .sss-container {
+    width: 100%;
+    max-width: var(--page-width, 1400px);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 20px);
+    box-sizing: border-box;
+  }
+
+  /* ---------- Typography utilities ---------- */
+  .sss-eyebrow {
+    margin: 0 0 12px;
+    font-family: var(--font-subheading--family);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sss-muted, currentColor);
+  }
+
+  .sss-heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .sss-heading--sm { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); }
+
+  .sss-lead {
+    margin: 14px 0 0;
+    max-width: 60ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--sss-muted, currentColor);
+    text-wrap: pretty;
+  }
+
+  .sss-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+
+  .sss-section-header--center { flex-direction: column; align-items: center; text-align: center; }
+  .sss-section-header--center .sss-lead { margin-inline: auto; }
+
+  /* ---------- Buttons & links ---------- */
+  .sss-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 28px;
+    border: 1px solid var(--sss-fg, currentColor);
+    border-radius: var(--sss-pill);
+    background: var(--sss-fg);
+    color: var(--sss-bg);
+    font-family: var(--font-accent--family, var(--font-body--family));
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s var(--sss-ease), background-color 0.25s, color 0.25s;
+  }
+
+  .sss-button:hover { transform: translateY(-1px); }
+  .sss-button:focus-visible { outline: 2px solid var(--sss-fg); outline-offset: 3px; }
+
+  .sss-button--outline { background: transparent; color: var(--sss-fg); }
+  .sss-button--outline:hover { background: var(--sss-fg); color: var(--sss-bg); }
+
+  .sss-button--light { background: #fff; color: var(--sss-navy); border-color: #fff; }
+
+  .sss-link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    font-family: var(--font-subheading--family);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+  }
+
+  .sss-link-arrow svg { width: 16px; height: 16px; transition: transform 0.25s var(--sss-ease); }
+  .sss-link-arrow:hover svg { transform: translateX(4px); }
+
+  .sss-icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--sss-line, currentColor);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+  }
+
+  .sss-icon-button:hover:not([disabled]) { background: var(--sss-fg); color: var(--sss-bg); border-color: var(--sss-fg); }
+  .sss-icon-button[disabled] { opacity: 0.35; cursor: default; }
+  .sss-icon-button svg { width: 18px; height: 18px; }
+
+  .sss-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--sss-radius);
+    background: var(--sss-sand);
+  }
+
+  .sss-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .visually-hidden-sss {
+    position: absolute !important;
+    width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Brand refinements of Horizon components ---------- */
+  /* Header: subtle frosted background once it sticks, underline hover on menu links */
+  .header__row { transition: background-color 0.3s ease; }
+  .menu-list__link { position: relative; }
+  .menu-list__link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--sss-ease);
+  }
+  .menu-list__link:hover::after,
+  .menu-list__link[aria-current]::after { transform: scaleX(1); }
+
+  /* Product media: soft rounded corners across cards, galleries and collection tiles */
+  .product-card .card-gallery,
+  .product-card__image,
+  .resource-card__media,
+  .collection-card__image,
+  .product-media-container { border-radius: var(--sss-radius); overflow: hidden; }
+
+  /* Buttons: pill shape on Horizon primary/secondary buttons */
+  .button,
+  .button-secondary,
+  .add-to-cart-button { border-radius: var(--sss-pill); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sss-button, .sss-link-arrow svg, .menu-list__link::after { transition: none; }
+  }
+{% endstylesheet %}

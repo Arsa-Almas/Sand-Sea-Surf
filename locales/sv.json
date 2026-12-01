@@ -379,5 +379,51 @@
       "default_title": "Standardtitel",
       "sticky_add_to_cart": "Fält för att lägga till snabbt i varukorgen"
     }
+  },
+  "sss": {
+    "card": {
+      "sold_out": "Sold out",
+      "sale": "Sale",
+      "view": "View",
+      "choose_options": "Choose options",
+      "from": "From {{ price }}",
+      "regular_price": "Regular price",
+      "colours": {
+        "one": "{{ count }} colour",
+        "other": "{{ count }} colours"
+      }
+    },
+    "carousel": {
+      "previous": "Previous",
+      "next": "Next",
+      "products": "Products"
+    },
+    "faq": {
+      "contact_prompt": "Still have a question?"
+    },
+    "look": {
+      "hotspot": "View {{ title }}"
+    },
+    "testimonials": {
+      "rating": "Rated {{ rating }} out of 5"
+    },
+    "cart": {
+      "free_delivery_remaining": "You are {{ amount }} away from free delivery",
+      "free_delivery_unlocked": "You have unlocked free delivery",
+      "free_delivery_progress": "Free delivery progress",
+      "upsell_heading": "Complete your coastal look"
+    },
+    "footer": {
+      "newsletter_label": "Email address",
+      "subscribe": "Subscribe",
+      "subscribed": "Thanks for signing up.",
+      "follow_us": "Follow us",
+      "payment_methods": "Payment methods",
+      "back_to_top": "Back to top"
+    },
+    "collection": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home"
+    }
   }
 }

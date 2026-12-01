@@ -1,0 +1,305 @@
+{% comment %}
+  Section contract.
+  Sand Sea & Surf footer: newsletter band, brand column with social links, up to two menus, a contact
+  column, jumbo wordmark, and a bottom bar with payment icons, copyright and policy links.
+  Social links and contact lines render only when filled in.
+  @example
+  <!-- Footer group: the only footer section -->
+{% endcomment %}
+
+{%- liquid
+  assign socials = 'instagram,facebook,tiktok' | split: ','
+  assign has_social = false
+  for s in socials
+    assign key = s | append: '_url'
+    if section.settings[key] != blank
+      assign has_social = true
+    endif
+  endfor
+  assign has_contact = false
+  if section.settings.email != blank or section.settings.phone != blank or section.settings.address != blank
+    assign has_contact = true
+  endif
+-%}
+
+<footer class="sss-footer">
+  {%- if section.settings.show_newsletter -%}
+    <div class="sss-footer__news">
+      <div class="sss-container sss-footer__news-inner">
+        <div>
+          <h2 class="sss-heading sss-heading--sm">{{ section.settings.newsletter_heading | escape }}</h2>
+          {%- if section.settings.newsletter_text != blank -%}
+            <p class="sss-footer__news-text">{{ section.settings.newsletter_text | escape }}</p>
+          {%- endif -%}
+        </div>
+        {%- form 'customer', id: 'SssFooterNewsletter', class: 'sss-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="sss-footer__success" role="status">{{ 'sss.footer.subscribed' | t }}</p>
+          {%- else -%}
+            <label class="visually-hidden-sss" for="SssFooterEmail">{{ 'sss.footer.newsletter_label' | t }}</label>
+            <input
+              id="SssFooterEmail"
+              class="sss-footer__input"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              placeholder="{{ 'sss.footer.newsletter_label' | t }}"
+              required
+              {% if form.errors %}
+                aria-invalid="true" aria-describedby="SssFooterNewsletterError"
+              {% endif %}
+            >
+            <button type="submit" class="sss-button sss-button--light">{{ 'sss.footer.subscribe' | t }}</button>
+            {%- if form.errors -%}
+              <p id="SssFooterNewsletterError" class="sss-footer__error" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="sss-container sss-footer__main">
+    <div class="sss-footer__brand">
+      <a class="sss-footer__logo" href="{{ routes.root_url }}">
+        {%- if settings.logo_inverse != blank -%}
+          {{ settings.logo_inverse | image_url: width: 400 | image_tag: height: 40, alt: shop.name }}
+        {%- else -%}
+          {{ shop.name | escape }}
+        {%- endif -%}
+      </a>
+      {%- if section.settings.blurb != blank -%}
+        <p class="sss-footer__blurb">{{ section.settings.blurb | escape }}</p>
+      {%- endif -%}
+      {%- if has_social -%}
+        <ul class="sss-footer__social" role="list" aria-label="{{ 'sss.footer.follow_us' | t }}">
+          {%- for s in socials -%}
+            {%- assign key = s | append: '_url' -%}
+            {%- if section.settings[key] != blank -%}
+              <li>
+                <a href="{{ section.settings[key] }}" target="_blank" rel="noopener" aria-label="{{ s | capitalize }}">
+                  {% render 'sss-icon', name: s, size: 20 %}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- for i in (1..2) -%}
+      {%- liquid
+        assign menu_key = 'menu_' | append: i
+        assign heading_key = 'menu_' | append: i | append: '_heading'
+        assign menu = section.settings[menu_key]
+      -%}
+      {%- if menu != blank and menu.links.size > 0 -%}
+        <nav class="sss-footer__col" aria-label="{{ section.settings[heading_key] | default: menu.title | escape }}">
+          <h2 class="sss-footer__heading">{{ section.settings[heading_key] | default: menu.title | escape }}</h2>
+          <ul role="list">
+            {%- for link in menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if has_contact -%}
+      <div class="sss-footer__col">
+        <h2 class="sss-footer__heading">{{ section.settings.contact_heading | escape }}</h2>
+        <ul role="list" class="sss-footer__contact">
+          {%- if section.settings.email != blank -%}
+            <li>{% render 'sss-icon', name: 'mail', size: 18 %}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.phone != blank -%}
+            <li>{% render 'sss-icon', name: 'phone', size: 18 %}<a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone | escape }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.address != blank -%}
+            <li>{% render 'sss-icon', name: 'pin', size: 18 %}<span>{{ section.settings.address | escape | newline_to_br }}</span></li>
+          {%- endif -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_wordmark -%}
+    <p class="sss-footer__wordmark" aria-hidden="true">{{ section.settings.wordmark | default: shop.name | escape }}</p>
+  {%- endif -%}
+
+  <div class="sss-container sss-footer__bottom">
+    <p class="sss-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+
+    {%- if shop.policies.size > 0 -%}
+      <ul class="sss-footer__policies" role="list">
+        {%- for policy in shop.policies -%}
+          <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <ul class="sss-footer__payments" role="list" aria-label="{{ 'sss.footer.payment_methods' | t }}">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'sss-footer__payment' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <a class="sss-footer__top" href="#MainContent">
+      {{ 'sss.footer.back_to_top' | t }}
+    </a>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .sss-footer {
+    --sss-bg: var(--sss-navy);
+    --sss-fg: var(--sss-cream);
+    --sss-muted: rgb(250 247 241 / 0.7);
+    --sss-line: rgb(250 247 241 / 0.16);
+    background: var(--sss-bg);
+    color: var(--sss-fg);
+    overflow: hidden;
+  }
+
+  .sss-footer a { color: inherit; text-decoration: none; }
+  .sss-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .sss-footer__news { border-bottom: 1px solid var(--sss-line); }
+
+  .sss-footer__news-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px 64px;
+    align-items: center;
+    padding-block: clamp(40px, 5vw, 64px);
+  }
+
+  @media (max-width: 749px) { .sss-footer__news-inner { grid-template-columns: 1fr; } }
+
+  .sss-footer__news-text { margin: 10px 0 0; color: var(--sss-muted); }
+
+  .sss-footer__form { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* doubled class: outranks Horizon's global input styles without !important */
+  .sss-footer .sss-footer__input.sss-footer__input {
+    flex: 1 1 220px;
+    min-height: 52px;
+    padding: 0 22px;
+    border: 1px solid rgb(250 247 241 / 0.4);
+    border-radius: var(--sss-pill);
+    background: rgb(250 247 241 / 0.08);
+    color: var(--sss-cream);
+    font: inherit;
+  }
+
+  .sss-footer .sss-footer__input.sss-footer__input::placeholder { color: rgb(250 247 241 / 0.65); opacity: 1; }
+  .sss-footer__input:focus-visible { outline: 2px solid var(--sss-fg); outline-offset: 2px; }
+  .sss-footer__form .sss-button { min-height: 52px; }
+  .sss-footer__success, .sss-footer__error { flex-basis: 100%; margin: 4px 0 0; }
+  .sss-footer__error { color: #ffb4a8; }
+
+  .sss-footer__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    padding-block: clamp(48px, 6vw, 80px) 32px;
+  }
+
+  @media (max-width: 989px) { .sss-footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 599px) { .sss-footer__main { grid-template-columns: 1fr; } }
+
+  .sss-footer__logo { font-family: var(--font-heading--family); font-size: 1.75rem; }
+  .sss-footer__logo img { height: 40px; width: auto; }
+  .sss-footer__blurb { max-width: 36ch; margin: 14px 0 0; color: var(--sss-muted); line-height: 1.6; }
+
+  .sss-footer__social { display: flex; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .sss-footer__social a {
+    display: grid; place-items: center; width: 42px; height: 42px;
+    border: 1px solid var(--sss-line); border-radius: 50%;
+  }
+  .sss-footer__social a:hover { background: var(--sss-fg); color: var(--sss-bg); text-decoration: none; }
+
+  .sss-footer__heading {
+    margin: 0 0 16px;
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sss-muted);
+  }
+
+  .sss-footer__col ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .sss-footer__contact li { display: flex; gap: 10px; align-items: flex-start; }
+  .sss-footer__contact .sss-icon { flex: none; margin-top: 2px; color: var(--sss-muted); }
+
+  .sss-footer__wordmark {
+    margin: 0;
+    padding-inline: var(--page-margin, 20px);
+    font-family: var(--font-heading--family);
+    font-size: clamp(3rem, 13.5vw, 13rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-align: center;
+    color: rgb(250 247 241 / 0.92);
+  }
+
+  .sss-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    padding-block: 24px 32px;
+    border-top: 1px solid var(--sss-line);
+    font-size: 0.8125rem;
+    color: var(--sss-muted);
+  }
+
+  .sss-footer__copy { margin: 0; }
+  .sss-footer__policies { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .sss-footer__payments { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 0 auto; padding: 0; list-style: none; }
+  .sss-footer__payment { width: 38px; height: 24px; }
+  .sss-footer__top { white-space: nowrap; }
+  @media (max-width: 749px) { .sss-footer__payments { margin-left: 0; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS footer",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Join the Sand Sea & Surf crew" },
+    { "type": "text", "id": "newsletter_text", "label": "Text", "default": "New arrivals, St Ives news and the odd sunset, straight to your inbox." },
+    { "type": "header", "content": "Brand" },
+    { "type": "textarea", "id": "blurb", "label": "About text", "default": "Clothing, footwear and beachwear from St Ives, Cornwall." },
+    { "type": "url", "id": "instagram_url", "label": "Instagram link" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook link" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok link" },
+    { "type": "header", "content": "Menus" },
+    { "type": "text", "id": "menu_1_heading", "label": "Menu 1 heading", "default": "Shop" },
+    { "type": "link_list", "id": "menu_1", "label": "Menu 1", "default": "main-menu" },
+    { "type": "text", "id": "menu_2_heading", "label": "Menu 2 heading", "default": "Help" },
+    { "type": "link_list", "id": "menu_2", "label": "Menu 2", "default": "footer" },
+    { "type": "header", "content": "Contact" },
+    { "type": "text", "id": "contact_heading", "label": "Heading", "default": "Visit & contact" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "textarea", "id": "address", "label": "Shop address" },
+    { "type": "header", "content": "Bottom" },
+    { "type": "checkbox", "id": "show_wordmark", "label": "Show large wordmark", "default": true },
+    { "type": "text", "id": "wordmark", "label": "Wordmark text", "default": "Sand Sea & Surf" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+  ],
+  "presets": [{ "name": "SSS footer" }]
+}
+{% endschema %}

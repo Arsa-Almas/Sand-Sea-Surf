@@ -1,0 +1,173 @@
+{% comment %}
+  Section contract.
+  Two-column FAQ: heading, intro and an optional contact link on the left; native <details> accordion
+  of "Question" blocks on the right. Outputs FAQPage structured data for the questions shown.
+  @example
+  <!-- Homepage / product page: sizing, delivery, returns, care questions -->
+{% endcomment %}
+
+<div
+  class="sss-section sss-scheme--{{ section.settings.scheme }}"
+  style="--sss-pad-top: {{ section.settings.padding_top }}px; --sss-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="sss-container sss-faq">
+    <div class="sss-faq__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sss-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="sss-heading">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="sss-lead">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.contact_link != blank -%}
+        <p class="sss-faq__contact">
+          <span>{{ 'sss.faq.contact_prompt' | t }}</span>
+          <a class="sss-link-arrow" href="{{ section.settings.contact_link }}">
+            {{- section.settings.contact_label | escape -}}
+            {% render 'sss-icon', name: 'arrow-right', size: 16 %}
+          </a>
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="sss-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="sss-faq__item" {{ block.shopify_attributes }} {% if forloop.first and section.settings.open_first %}open{% endif %}>
+          <summary class="sss-faq__question">
+            <span>{{ block.settings.question | escape }}</span>
+            <span class="sss-faq__icon">{% render 'sss-icon', name: 'plus', size: 18 %}</span>
+          </summary>
+          <div class="sss-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{%- if section.blocks.size > 0 -%}
+  {%- capture faq_entities -%}
+    {%- for block in section.blocks -%}
+      {
+        "@type": "Question",
+        "name": {{ block.settings.question | json }},
+        "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{ faq_entities }}] }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .sss-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  @media (max-width: 989px) {
+    .sss-faq { grid-template-columns: 1fr; }
+  }
+
+  .sss-faq__intro { position: sticky; top: 120px; }
+  @media (max-width: 989px) { .sss-faq__intro { position: static; } }
+
+  .sss-faq__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 28px 0 0;
+    color: var(--sss-muted);
+  }
+
+  .sss-faq__item { border-bottom: 1px solid var(--sss-line); }
+  .sss-faq__item:first-child { border-top: 1px solid var(--sss-line); }
+
+  .sss-faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: var(--minimum-touch-target, 44px);
+    padding: 22px 0;
+    font-family: var(--font-body--family);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .sss-faq__question::-webkit-details-marker { display: none; }
+  .sss-faq__question:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+  .sss-faq__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--sss-line);
+    border-radius: 50%;
+    transition: transform 0.3s var(--sss-ease), background-color 0.2s;
+  }
+
+  .sss-faq__item[open] .sss-faq__icon { transform: rotate(45deg); background: var(--sss-fg); color: var(--sss-bg); }
+
+  .sss-faq__answer {
+    padding: 0 48px 24px 0;
+    color: var(--sss-muted);
+    line-height: 1.65;
+  }
+
+  .sss-faq__answer p { margin: 0 0 0.75em; }
+  .sss-faq__answer a { color: var(--sss-fg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sss-faq__icon { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS FAQ",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Help" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, answered" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "text", "id": "contact_label", "label": "Contact link label", "default": "Contact us" },
+    { "type": "url", "id": "contact_link", "label": "Contact link" },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": false },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "cream",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "white", "label": "White" },
+        { "value": "sand", "label": "Sand" },
+        { "value": "navy", "label": "Navy" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How do your sizes fit?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Our clothing comes in sizes XS to XXL with a relaxed fit.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    { "name": "SSS FAQ", "blocks": [{ "type": "question" }, { "type": "question" }, { "type": "question" }] }
+  ]
+}
+{% endschema %}

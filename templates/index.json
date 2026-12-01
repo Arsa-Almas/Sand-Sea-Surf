@@ -213,233 +213,117 @@
       ]
     },
     "categories": {
-      "type": "collection-list",
+      "type": "sss-category-cards",
       "blocks": {
-        "header": {
-          "type": "group",
+        "cat_0": {
+          "type": "category",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "gap": 12,
-            "width": "fill",
-            "height": "fit",
-            "padding-block-end": 8
+            "collection": "hoodies",
+            "text": "St Ives prints, front and back"
           },
-          "blocks": {
-            "title": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Shop by category</h2>",
-                "width": "fit-content",
-                "type_preset": "h2"
-              },
-              "blocks": {}
-            },
-            "all": {
-              "type": "button",
-              "settings": {
-                "label": "Shop all",
-                "link": "shopify://collections/all",
-                "style_class": "button-unstyled",
-                "width": "fit-content",
-                "width_mobile": "fit-content"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "title",
-            "all"
-          ]
+          "blocks": {}
         },
-        "static-collection-card": {
-          "type": "_collection-card",
-          "static": true,
+        "cat_1": {
+          "type": "category",
           "settings": {
-            "placement": "below_image",
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-end",
-            "collection_card_gap": 4
+            "collection": "sweatshirts-quarter-zips",
+            "text": "Crew necks and quarter zips"
           },
-          "blocks": {
-            "title": {
-              "type": "collection-title",
-              "settings": {
-                "type_preset": "h4",
-                "width": "100%"
-              },
-              "blocks": {}
-            },
-            "cta": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Shop now &rarr;</p>",
-                "width": "100%",
-                "type_preset": "h6"
-              },
-              "blocks": {}
-            }
+          "blocks": {}
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "collection": "fleeces",
+            "text": "Cosy full-zip layers"
           },
-          "block_order": [
-            "title",
-            "cta"
-          ]
+          "blocks": {}
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "collection": "footwear",
+            "text": "Sliders and platform hi-tops"
+          },
+          "blocks": {}
         }
+      },
+      "settings": {
+        "eyebrow": "Explore",
+        "heading": "Shop by category",
+        "link_label": "Shop all",
+        "link_url": "shopify://collections/all",
+        "columns": 4,
+        "ratio": "4 / 5",
+        "scheme": "cream",
+        "padding_top": 96,
+        "padding_bottom": 48
       },
       "block_order": [
-        "header"
-      ],
-      "settings": {
-        "collection_list": [
-          "hoodies",
-          "sweatshirts-quarter-zips",
-          "fleeces",
-          "footwear",
-          "hats-accessories"
-        ],
-        "layout_type": "bento",
-        "carousel_on_mobile": true,
-        "columns": 3,
-        "mobile_columns": "1",
-        "mobile_card_size": "60cqw",
-        "bento_gap": 8,
-        "columns_gap": 8,
-        "rows_gap": 8,
-        "max_collections": 5,
-        "icons_style": "arrow",
-        "section_width": "page-width",
-        "gap": 24,
-        "padding-block-start": 80,
-        "padding-block-end": 40
-      }
+        "cat_0",
+        "cat_1",
+        "cat_2",
+        "cat_3"
+      ]
     },
-    "essentials": {
-      "type": "product-list",
+    "bestsellers": {
+      "type": "sss-collection-tabs",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "static": true,
+        "tab_0": {
+          "type": "tab",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "gap": 12,
-            "width": "fill",
-            "height": "fit"
+            "collection": "hoodies",
+            "label": "Hoodies",
+            "show_link": true,
+            "link_label": "Shop all hoodies"
           },
-          "blocks": {
-            "titles": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 8,
-                "width": "fit-content",
-                "width_mobile": "fill",
-                "height": "fit"
-              },
-              "blocks": {
-                "heading": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h2>The essentials</h2>",
-                    "type_preset": "h2",
-                    "width": "fit-content"
-                  },
-                  "blocks": {}
-                },
-                "sub": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Hoodies, sweatshirts and fleeces with St Ives on the chest.</p>",
-                    "type_preset": "paragraph",
-                    "width": "fit-content"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "heading",
-                "sub"
-              ]
-            },
-            "link": {
-              "type": "_product-list-button",
-              "settings": {
-                "label": "Shop all clothing",
-                "style_class": "button-unstyled",
-                "width": "fit-content"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "titles",
-            "link"
-          ]
+          "blocks": {}
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "static": true,
+        "tab_1": {
+          "type": "tab",
           "settings": {
-            "product_card_gap": 6
+            "collection": "sweatshirts-quarter-zips",
+            "label": "Sweatshirts",
+            "show_link": true,
+            "link_label": "Shop all sweatshirts"
           },
-          "blocks": {
-            "gallery": {
-              "type": "_product-card-gallery",
-              "settings": {
-                "image_ratio": "portrait"
-              },
-              "blocks": {}
-            },
-            "title": {
-              "type": "product-title",
-              "settings": {
-                "type_preset": "paragraph",
-                "width": "100%",
-                "padding-block-start": 6
-              },
-              "blocks": {}
-            },
-            "price": {
-              "type": "price",
-              "settings": {
-                "type_preset": "paragraph",
-                "text_color": "{{ settings.color_palette.color1 }}",
-                "width": "100%"
-              },
-              "blocks": {}
-            }
+          "blocks": {}
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "collection": "fleeces",
+            "label": "Fleeces",
+            "show_link": true,
+            "link_label": "Shop all fleeces"
           },
-          "block_order": [
-            "gallery",
-            "title",
-            "price"
-          ]
+          "blocks": {}
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "collection": "footwear",
+            "label": "Footwear",
+            "show_link": true,
+            "link_label": "Shop all footwear"
+          },
+          "blocks": {}
         }
       },
       "settings": {
-        "collection": "clothing",
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 12,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "gap": 28,
-        "padding-block-start": 40,
-        "padding-block-end": 80
+        "eyebrow": "Shop the range",
+        "heading": "Bestsellers",
+        "products_to_show": 8,
+        "scheme": "cream",
+        "padding_top": 48,
+        "padding_bottom": 96
       },
-      "block_order": []
+      "block_order": [
+        "tab_0",
+        "tab_1",
+        "tab_2",
+        "tab_3"
+      ]
     },
     "story": {
       "type": "media-with-content",
@@ -521,6 +405,43 @@
       },
       "block_order": []
     },
+    "look": {
+      "type": "sss-shop-the-look",
+      "blocks": {
+        "look_0": {
+          "type": "product",
+          "settings": {
+            "product": "st-ives-fleece",
+            "x": 58,
+            "y": 62
+          },
+          "blocks": {}
+        },
+        "look_1": {
+          "type": "product",
+          "settings": {
+            "product": "sand-sea-surf-beanie",
+            "x": 47,
+            "y": 9
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "image": "shopify://shop_images/st-ives-fleece-black-2.jpg",
+        "image_position": "left",
+        "eyebrow": "Shop the look",
+        "heading": "Harbour walk layers",
+        "text": "The St Ives Fleece and our embroidered beanie: everything you need for a breezy morning by the lighthouse.",
+        "scheme": "white",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "block_order": [
+        "look_0",
+        "look_1"
+      ]
+    },
     "spotlight": {
       "type": "featured-product",
       "blocks": {
@@ -578,338 +499,115 @@
       },
       "block_order": []
     },
-    "footwear": {
-      "type": "product-list",
+    "promise": {
+      "type": "sss-promise-banner",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "static": true,
+        "promise_0": {
+          "type": "promise",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "gap": 12,
-            "width": "fill",
-            "height": "fit"
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "text": "Own-label clothing from our shop in Cornwall."
           },
-          "blocks": {
-            "titles": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 8,
-                "width": "fit-content",
-                "width_mobile": "fill",
-                "height": "fit"
-              },
-              "blocks": {
-                "heading": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h2>Step onto the sand</h2>",
-                    "type_preset": "h2",
-                    "width": "fit-content"
-                  },
-                  "blocks": {}
-                },
-                "sub": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Woven sliders, faux fur buckles and platform hi-tops.</p>",
-                    "type_preset": "paragraph",
-                    "width": "fit-content"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "heading",
-                "sub"
-              ]
-            },
-            "link": {
-              "type": "_product-list-button",
-              "settings": {
-                "label": "Shop footwear",
-                "style_class": "button-unstyled",
-                "width": "fit-content"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "titles",
-            "link"
-          ]
+          "blocks": {}
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "static": true,
+        "promise_1": {
+          "type": "promise",
           "settings": {
-            "product_card_gap": 6
+            "icon": "shirt",
+            "title": "Sizes XS to XXL",
+            "text": "Relaxed, roomy fits for every body."
           },
-          "blocks": {
-            "gallery": {
-              "type": "_product-card-gallery",
-              "settings": {
-                "image_ratio": "portrait"
-              },
-              "blocks": {}
-            },
-            "title": {
-              "type": "product-title",
-              "settings": {
-                "type_preset": "paragraph",
-                "width": "100%",
-                "padding-block-start": 6
-              },
-              "blocks": {}
-            },
-            "price": {
-              "type": "price",
-              "settings": {
-                "type_preset": "paragraph",
-                "text_color": "{{ settings.color_palette.color1 }}",
-                "width": "100%"
-              },
-              "blocks": {}
-            }
+          "blocks": {}
+        },
+        "promise_2": {
+          "type": "promise",
+          "settings": {
+            "icon": "heart",
+            "title": "Real people, real help",
+            "text": "Questions about sizing? Just get in touch."
           },
-          "block_order": [
-            "gallery",
-            "title",
-            "price"
-          ]
+          "blocks": {}
         }
       },
       "settings": {
-        "collection": "footwear",
-        "layout_type": "grid",
-        "carousel_on_mobile": true,
-        "max_products": 3,
-        "columns": 3,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 12,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "section_width": "page-width",
-        "gap": 28,
-        "padding-block-start": 0,
-        "padding-block-end": 96
-      },
-      "block_order": []
-    },
-    "reasons": {
-      "type": "section",
-      "blocks": {
-        "reason_0": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "horizontal_alignment_flex_direction_column": "center",
-            "gap": 10,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit"
-          },
-          "blocks": {
-            "icon": {
-              "type": "icon",
-              "settings": {
-                "icon": "map_pin",
-                "width": 28
-              },
-              "blocks": {}
-            },
-            "title": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Designed in St Ives</p>",
-                "width": "100%",
-                "type_preset": "h6",
-                "alignment": "center"
-              },
-              "blocks": {}
-            },
-            "body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Own-label clothing from our shop in Cornwall.</p>",
-                "width": "100%",
-                "type_preset": "paragraph",
-                "alignment": "center",
-                "max_width": "narrow"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "icon",
-            "title",
-            "body"
-          ]
-        },
-        "reason_1": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "horizontal_alignment_flex_direction_column": "center",
-            "gap": 10,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit"
-          },
-          "blocks": {
-            "icon": {
-              "type": "icon",
-              "settings": {
-                "icon": "shirt",
-                "width": 28
-              },
-              "blocks": {}
-            },
-            "title": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Sizes XS to XXL</p>",
-                "width": "100%",
-                "type_preset": "h6",
-                "alignment": "center"
-              },
-              "blocks": {}
-            },
-            "body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Relaxed, roomy fits for every body.</p>",
-                "width": "100%",
-                "type_preset": "paragraph",
-                "alignment": "center",
-                "max_width": "narrow"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "icon",
-            "title",
-            "body"
-          ]
-        },
-        "reason_2": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "horizontal_alignment_flex_direction_column": "center",
-            "gap": 10,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit"
-          },
-          "blocks": {
-            "icon": {
-              "type": "icon",
-              "settings": {
-                "icon": "lock",
-                "width": 28
-              },
-              "blocks": {}
-            },
-            "title": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Secure checkout</p>",
-                "width": "100%",
-                "type_preset": "h6",
-                "alignment": "center"
-              },
-              "blocks": {}
-            },
-            "body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Pay safely with trusted payment providers.</p>",
-                "width": "100%",
-                "type_preset": "paragraph",
-                "alignment": "center",
-                "max_width": "narrow"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "icon",
-            "title",
-            "body"
-          ]
-        },
-        "reason_3": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "horizontal_alignment_flex_direction_column": "center",
-            "gap": 10,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit"
-          },
-          "blocks": {
-            "icon": {
-              "type": "icon",
-              "settings": {
-                "icon": "chat_bubble",
-                "width": 28
-              },
-              "blocks": {}
-            },
-            "title": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Real people, real help</p>",
-                "width": "100%",
-                "type_preset": "h6",
-                "alignment": "center"
-              },
-              "blocks": {}
-            },
-            "body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Questions about sizing? Just get in touch.</p>",
-                "width": "100%",
-                "type_preset": "paragraph",
-                "alignment": "center",
-                "max_width": "narrow"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "icon",
-            "title",
-            "body"
-          ]
-        }
-      },
-      "settings": {
-        "content_direction": "row",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-start",
-        "gap": 32,
-        "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.foreground }}",
-        "padding-block-start": 64,
-        "padding-block-end": 64
+        "image": "shopify://shop_images/tie-dye-sunset-hoodie.jpg",
+        "overlay": 55,
+        "eyebrow": "Our promise",
+        "heading": "Made for life by the sea",
+        "button_label": "Shop the collection",
+        "button_link": "shopify://collections/all",
+        "scheme": "cream",
+        "padding_top": 0,
+        "padding_bottom": 96
       },
       "block_order": [
-        "reason_0",
-        "reason_1",
-        "reason_2",
-        "reason_3"
+        "promise_0",
+        "promise_1",
+        "promise_2"
+      ]
+    },
+    "faq": {
+      "type": "sss-faq",
+      "blocks": {
+        "q_0": {
+          "type": "question",
+          "settings": {
+            "question": "How do your sizes fit?",
+            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK sizes. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
+          },
+          "blocks": {}
+        },
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery and how long does it take?",
+            "answer": "<p>Delivery options, costs and estimated times are shown at checkout before you pay.</p>"
+          },
+          "blocks": {}
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange something?",
+            "answer": "<p>Our <a href=\"/policies/refund-policy\">returns policy</a> explains how returns and exchanges work.</p>"
+          },
+          "blocks": {}
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you have a shop in St Ives?",
+            "answer": "<p>Yes. Sand Sea &amp; Surf is an independent shop in St Ives, Cornwall, selling clothing, footwear, beachwear and fancy dress.</p>"
+          },
+          "blocks": {}
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my hoodie or fleece?",
+            "answer": "<p>Follow the care label inside each garment. Washing inside out at a low temperature helps keep prints looking their best.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Help",
+        "heading": "Questions, answered",
+        "text": "<p>Everything you need to know before you order.</p>",
+        "contact_label": "Contact us",
+        "contact_link": "shopify://pages/contact",
+        "open_first": false,
+        "scheme": "cream",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "block_order": [
+        "q_0",
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4"
       ]
     }
   },
@@ -917,10 +615,11 @@
     "hero",
     "marquee",
     "categories",
-    "essentials",
+    "bestsellers",
     "story",
+    "look",
     "spotlight",
-    "footwear",
-    "reasons"
+    "promise",
+    "faq"
   ]
 }

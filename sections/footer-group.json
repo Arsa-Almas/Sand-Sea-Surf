@@ -11,204 +11,31 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
-    "footer_m9NzUG": {
-      "type": "footer",
-      "blocks": {
-        "group_brand": {
-          "type": "group",
-          "name": "Brand",
-          "settings": {
-            "content_direction": "column",
-            "gap": 16,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit"
-          },
-          "blocks": {
-            "logo_footer": {
-              "type": "logo",
-              "settings": {
-                "font": "heading",
-                "unit": "pixel",
-                "pixel_height": 32
-              },
-              "blocks": {}
-            },
-            "text_brand": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Clothing, footwear and beachwear from St Ives, Cornwall. Cosy layers for windy harbour walks and easy pieces for long beach days.</p>",
-                "width": "100%",
-                "max_width": "narrow",
-                "type_preset": "rte"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": ["logo_footer", "text_brand"]
-        },
-        "menu_shop": {
-          "type": "menu",
-          "settings": {
-            "menu": "main-menu",
-            "heading": "Shop",
-            "heading_preset": "h6",
-            "link_preset": "paragraph",
-            "menu_spacing": 8,
-            "show_as_accordion": true,
-            "accordion_icon": "plus",
-            "accordion_dividers": true
-          },
-          "blocks": {}
-        },
-        "menu_help": {
-          "type": "menu",
-          "settings": {
-            "menu": "footer",
-            "heading": "Help",
-            "heading_preset": "h6",
-            "link_preset": "paragraph",
-            "menu_spacing": 8,
-            "show_as_accordion": true,
-            "accordion_icon": "plus",
-            "accordion_dividers": true
-          },
-          "blocks": {}
-        },
-        "group_H6VpwJ": {
-          "type": "group",
-          "name": "Newsletter",
-          "settings": {
-            "content_direction": "column",
-            "gap": 12,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit"
-          },
-          "blocks": {
-            "text_LWt8Pz": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Join the Sand Sea &amp; Surf crew</h2>",
-                "width": "100%",
-                "type_preset": "h4"
-              },
-              "blocks": {}
-            },
-            "text_f9CFLH": {
-              "type": "text",
-              "settings": {
-                "text": "<p>New arrivals, St Ives news and the odd sunset, straight to your inbox.</p>",
-                "width": "100%",
-                "type_preset": "rte"
-              },
-              "blocks": {}
-            },
-            "email_signup_crihX7": {
-              "type": "email-signup",
-              "settings": {
-                "width": "fill",
-                "heading_preset": "h3",
-                "border_style": "underline",
-                "input_style": "default",
-                "border_width": 1,
-                "border_radius": 0,
-                "input_type_preset": "paragraph",
-                "style_class": "button-unstyled",
-                "display_type": "arrow",
-                "label": "Sign up",
-                "integrated_button": true,
-                "button_type_preset": "paragraph"
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": ["text_LWt8Pz", "text_f9CFLH", "email_signup_crihX7"]
-        }
-      },
-      "block_order": [
-        "group_brand",
-        "menu_shop",
-        "menu_help",
-        "group_H6VpwJ"
-      ],
-      "name": "t:names.footer",
+    "sss_footer": {
+      "type": "sss-footer",
       "settings": {
-        "section_width": "page-width",
-        "gap": 48,
-        "background_color": "{{ settings.color_palette.foreground }}",
-        "padding-block-start": 72,
-        "padding-block-end": 40
-      }
-    },
-    "footer_wordmark": {
-      "type": "footer",
-      "name": "Wordmark",
-      "blocks": {
-        "jumbo_wordmark": {
-          "type": "jumbo-text",
-          "settings": {
-            "text": "Sand Sea & Surf",
-            "font": "heading",
-            "alignment": "center",
-            "line_height": "1",
-            "letter_spacing": "-0.03em",
-            "case": "none",
-            "text_effect": "reveal",
-            "animation_repeat": false
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": ["jumbo_wordmark"],
-      "settings": {
-        "section_width": "full-width",
-        "gap": 0,
-        "background_color": "{{ settings.color_palette.foreground }}",
-        "padding-block-start": 0,
-        "padding-block-end": 24
-      }
-    },
-    "footer_utilities_jLGE8U": {
-      "type": "footer-utilities",
-      "blocks": {
-        "footer_copyright_jweRK8": {
-          "type": "footer-copyright",
-          "settings": {
-            "show_powered_by": false,
-            "font_size": "0.75rem",
-            "case": "none"
-          },
-          "blocks": {}
-        },
-        "footer_policy_list_VCdnpa": {
-          "type": "footer-policy-list",
-          "settings": {
-            "font_size": "0.75rem",
-            "case": "none"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "footer_copyright_jweRK8",
-        "footer_policy_list_VCdnpa"
-      ],
-      "name": "t:names.utilities",
-      "settings": {
-        "section_width": "page-width",
-        "gap": 24,
-        "divider_thickness": 1,
-        "divider_color": "rgba(250,247,241,0.2)",
-        "background_color": "{{ settings.color_palette.foreground }}",
-        "padding-block-start": 20,
-        "padding-block-end": 32
+        "show_newsletter": true,
+        "newsletter_heading": "Join the Sand Sea & Surf crew",
+        "newsletter_text": "New arrivals, St Ives news and the odd sunset, straight to your inbox.",
+        "blurb": "Clothing, footwear and beachwear from St Ives, Cornwall. Cosy layers for windy harbour walks and easy pieces for long beach days.",
+        "instagram_url": "",
+        "facebook_url": "",
+        "tiktok_url": "",
+        "menu_1_heading": "Shop",
+        "menu_1": "main-menu",
+        "menu_2_heading": "Help",
+        "menu_2": "footer",
+        "contact_heading": "Visit & contact",
+        "email": "",
+        "phone": "",
+        "address": "",
+        "show_wordmark": true,
+        "wordmark": "Sand Sea & Surf",
+        "show_payment_icons": true
       }
     }
   },
   "order": [
-    "footer_m9NzUG",
-    "footer_wordmark",
-    "footer_utilities_jLGE8U"
+    "sss_footer"
   ]
 }

@@ -9,57 +9,15 @@
  */
 {
   "sections": {
-    "banner": {
-      "type": "section",
-      "blocks": {
-        "caption": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Sand Sea &amp; Surf &middot; St Ives</p>",
-            "width": "100%",
-            "type_preset": "h6",
-            "alignment": "center"
-          },
-          "blocks": {}
-        },
-        "title": {
-          "type": "text",
-          "settings": {
-            "text": "<h1>{{ closest.collection.title }}</h1>",
-            "width": "100%",
-            "type_preset": "h1",
-            "alignment": "center",
-            "wrap": "balance"
-          },
-          "blocks": {}
-        },
-        "desc": {
-          "type": "text",
-          "settings": {
-            "text": "{{ closest.collection.description }}",
-            "width": "100%",
-            "type_preset": "rte",
-            "alignment": "center",
-            "max_width": "narrow"
-          },
-          "blocks": {}
-        }
-      },
+    "hero": {
+      "type": "sss-collection-hero",
       "settings": {
-        "content_direction": "column",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 16,
-        "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.color2 }}",
-        "padding-block-start": 64,
-        "padding-block-end": 56
+        "fallback_image": "shopify://shop_images/st-ives-fleece-cream-1.jpg",
+        "menu": "main-menu",
+        "padding_top": 24,
+        "padding_bottom": 8
       },
-      "block_order": [
-        "caption",
-        "title",
-        "desc"
-      ]
+      "blocks": {}
     },
     "main": {
       "type": "main-collection",
@@ -137,7 +95,7 @@
     }
   },
   "order": [
-    "banner",
+    "hero",
     "main"
   ]
 }

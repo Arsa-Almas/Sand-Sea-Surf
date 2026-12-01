@@ -126,7 +126,9 @@
     "mobile_quick_add": true,
     "show_second_image_on_hover": true,
     "product_card_carousel": false,
-    "card_title_case": "default"
+    "card_title_case": "default",
+    "sss_free_delivery_threshold": 0,
+    "sss_cart_upsell_collection": "clothing"
   },
   "presets": {
     "Horizon": {

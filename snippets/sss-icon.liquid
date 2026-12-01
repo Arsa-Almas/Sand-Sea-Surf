@@ -1,0 +1,59 @@
+{% doc %}
+  Inline SVG icons for sss-* components. Decorative: always aria-hidden; give the control its own label.
+
+  @param {string} name - arrow-right | chevron-left | chevron-right | plus | star | instagram | facebook | tiktok | mail | phone | pin | truck | shirt | heart
+  @param {number} [size] - Pixel size (default 20)
+
+  @example
+  {% render 'sss-icon', name: 'arrow-right', size: 16 %}
+{% enddoc %}
+
+{%- liquid
+  assign size = size | default: 20
+-%}
+<svg
+  class="sss-icon sss-icon--{{ name }}"
+  width="{{ size }}"
+  height="{{ size }}"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {%- case name -%}
+    {%- when 'arrow-right' -%}
+      <path d="M4 12h15M13 6l6 6-6 6"/>
+    {%- when 'chevron-left' -%}
+      <path d="M15 5l-7 7 7 7"/>
+    {%- when 'chevron-right' -%}
+      <path d="M9 5l7 7-7 7"/>
+    {%- when 'plus' -%}
+      <path d="M12 5v14M5 12h14"/>
+    {%- when 'star' -%}
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/>
+    {%- when 'instagram' -%}
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/>
+    {%- when 'facebook' -%}
+      <path d="M14 8h3V4.5h-3a4 4 0 00-4 4V11H7.5v3.5H10V20h3.5v-5.5H16l.5-3.5h-3V8.5a.5.5 0 01.5-.5z"/>
+    {%- when 'tiktok' -%}
+      <path d="M14 4v10.5a3.5 3.5 0 11-3-3.46M14 4c.5 2.6 2.4 4.2 5 4.3"/>
+    {%- when 'mail' -%}
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>
+    {%- when 'phone' -%}
+      <path d="M6.5 3.5h3l1.5 4-2 1.2a11 11 0 005.3 5.3l1.2-2 4 1.5v3a2 2 0 01-2.2 2A16 16 0 014.5 5.7a2 2 0 012-2.2z"/>
+    {%- when 'pin' -%}
+      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>
+    {%- when 'truck' -%}
+      <path d="M3.5 6.5h10v9h-10zM13.5 9.5h4l3 3v3h-7"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/>
+    {%- when 'shirt' -%}
+      <path d="M8.5 4L4 6.5l1.8 4 2.2-1V20h8V9.5l2.2 1 1.8-4L15.5 4a3.5 3.5 0 01-7 0z"/>
+    {%- when 'heart' -%}
+      <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>
+    {%- else -%}
+      <circle cx="12" cy="12" r="2"/>
+  {%- endcase -%}
+</svg>
