@@ -126,10 +126,75 @@
         "padding-block-start": 32,
         "padding-block-end": 84
       }
+    },
+    "faq": {
+      "type": "sss-faq",
+      "blocks": {
+        "q_0": {
+          "type": "question",
+          "settings": {
+            "question": "How do your sizes fit?",
+            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK sizes. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
+          },
+          "blocks": {}
+        },
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery and how long does it take?",
+            "answer": "<p>Delivery options, costs and estimated times are shown at checkout before you pay.</p>"
+          },
+          "blocks": {}
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange something?",
+            "answer": "<p>Our <a href=\"/policies/refund-policy\">returns policy</a> explains how returns and exchanges work.</p>"
+          },
+          "blocks": {}
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you have a shop in St Ives?",
+            "answer": "<p>Yes. Sand Sea &amp; Surf is an independent shop in St Ives, Cornwall, selling clothing, footwear, beachwear and fancy dress.</p>"
+          },
+          "blocks": {}
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my hoodie or fleece?",
+            "answer": "<p>Follow the care label inside each garment. Washing inside out at a low temperature helps keep prints looking their best.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "anchor": "faq",
+        "eyebrow": "Help",
+        "heading": "Questions, answered",
+        "text": "<p>A quick answer might be right here.</p>",
+        "contact_label": "Contact us",
+        "contact_link": "shopify://pages/contact",
+        "open_first": false,
+        "scheme": "cream",
+        "padding_top": 72,
+        "padding_bottom": 96
+      },
+      "block_order": [
+        "q_0",
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4"
+      ]
     }
   },
   "order": [
     "banner",
-    "form"
+    "form",
+    "faq"
   ]
 }

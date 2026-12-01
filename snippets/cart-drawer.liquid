@@ -36,6 +36,7 @@
 
       <div class="cart-drawer__items">
         {% render 'cart-products', force_empty: true, context: 'drawer' %}
+        {% render 'sss-cart-empty' %}
       </div>
     </div>
   {% endcapture %}
@@ -118,6 +119,7 @@
 
                 <div class="cart-drawer__summary">
                   {% render 'cart-summary', section_id: 'cart-drawer-section' %}
+                  {% render 'sss-cart-trust' %}
                 </div>
               </scroll-hint>
             {%- endif -%}

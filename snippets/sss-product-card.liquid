@@ -1,6 +1,6 @@
 {% doc %}
   Sand Sea & Surf product card: rounded image with second image on hover, status badges, title,
-  price (with compare-at), colour count and a "Choose options" / "View" call to action.
+  price (with compare-at), colour swatches and a "Choose options" / "View" call to action.
   Renders its own styles, so it can be used from any section.
 
   @param {product} product - The product to show
@@ -19,14 +19,6 @@
   if eager
     assign loading = 'eager'
   endif
-
-  assign colour_option = nil
-  for option in product.options_with_values
-    assign option_name = option.name | downcase
-    if option_name == 'colour' or option_name == 'color'
-      assign colour_option = option
-    endif
-  endfor
 
   assign second_image = nil
   if product.media.size > 1
@@ -71,6 +63,11 @@
       {%- endif -%}
 
       <div class="sss-card__badges">
+        {%- for tag in product.tags -%}
+          {%- if tag contains 'badge:' -%}
+            <span class="sss-badge">{{ tag | remove_first: 'badge:' | strip | escape }}</span>
+          {%- endif -%}
+        {%- endfor -%}
         {%- if product.available == false -%}
           <span class="sss-badge sss-badge--dark">{{ 'sss.card.sold_out' | t }}</span>
         {%- elsif on_sale -%}
@@ -103,9 +100,7 @@
           </s>
         {%- endif -%}
       </p>
-      {%- if colour_option and colour_option.values.size > 1 -%}
-        <p class="sss-card__meta">{{ 'sss.card.colours' | t: count: colour_option.values.size }}</p>
-      {%- endif -%}
+      {% render 'sss-swatches', product: product %}
     </div>
   </a>
 </article>

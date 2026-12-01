@@ -63,7 +63,7 @@
             "shop_clothing": {
               "type": "button",
               "settings": {
-                "label": "Shop clothing",
+                "label": "Shop the collection",
                 "link": "shopify://collections/clothing",
                 "style_class": "button-custom",
                 "width": "fit-content",
@@ -122,94 +122,62 @@
         "padding-block-end": 72
       }
     },
-    "marquee": {
-      "type": "marquee",
+    "trust": {
+      "type": "sss-trust-bar",
       "blocks": {
-        "m_text_0": {
-          "type": "text",
+        "item_0": {
+          "type": "item",
           "settings": {
-            "text": "<p>Designed in St Ives</p>",
-            "type_preset": "h6",
-            "width": "fit-content"
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "text": "Own-label clothing from our Cornish shop",
+            "link": ""
           },
           "blocks": {}
         },
-        "m_icon_0": {
-          "type": "icon",
+        "item_1": {
+          "type": "item",
           "settings": {
-            "icon": "star",
-            "width": 12
+            "icon": "shirt",
+            "title": "Sizes XS to XXL",
+            "text": "Relaxed, roomy fits for every body",
+            "link": ""
           },
           "blocks": {}
         },
-        "m_text_1": {
-          "type": "text",
+        "item_2": {
+          "type": "item",
           "settings": {
-            "text": "<p>Cosy coastal layers</p>",
-            "type_preset": "h6",
-            "width": "fit-content"
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Pay safely with trusted providers",
+            "link": ""
           },
           "blocks": {}
         },
-        "m_icon_1": {
-          "type": "icon",
+        "item_3": {
+          "type": "item",
           "settings": {
-            "icon": "star",
-            "width": 12
-          },
-          "blocks": {}
-        },
-        "m_text_2": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Beach-ready footwear</p>",
-            "type_preset": "h6",
-            "width": "fit-content"
-          },
-          "blocks": {}
-        },
-        "m_icon_2": {
-          "type": "icon",
-          "settings": {
-            "icon": "star",
-            "width": 12
-          },
-          "blocks": {}
-        },
-        "m_text_3": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Independent Cornish shop</p>",
-            "type_preset": "h6",
-            "width": "fit-content"
-          },
-          "blocks": {}
-        },
-        "m_icon_3": {
-          "type": "icon",
-          "settings": {
-            "icon": "star",
-            "width": 12
+            "icon": "chat",
+            "title": "Real people, real help",
+            "text": "Sizing questions? Message us",
+            "link": "shopify://pages/contact"
           },
           "blocks": {}
         }
       },
       "settings": {
-        "movement_direction": "normal",
-        "background_color": "{{ settings.color_palette.color2 }}",
-        "padding-block-start": 16,
-        "padding-block-end": 16,
-        "gap_between_elements": 32
+        "heading": "",
+        "bordered": true,
+        "scheme": "white",
+        "padding_top": 28,
+        "padding_bottom": 28
       },
       "block_order": [
-        "m_text_0",
-        "m_icon_0",
-        "m_text_1",
-        "m_icon_1",
-        "m_text_2",
-        "m_icon_2",
-        "m_text_3",
-        "m_icon_3"
+        "item_0",
+        "item_1",
+        "item_2",
+        "item_3"
       ]
     },
     "categories": {
@@ -253,11 +221,13 @@
         "heading": "Shop by category",
         "link_label": "Shop all",
         "link_url": "shopify://collections/all",
+        "style": "overlay",
+        "card_cta": "Shop now",
         "columns": 4,
-        "ratio": "4 / 5",
+        "ratio": "3 / 4",
         "scheme": "cream",
-        "padding_top": 96,
-        "padding_bottom": 48
+        "padding_top": 88,
+        "padding_bottom": 40
       },
       "block_order": [
         "cat_0",
@@ -316,7 +286,7 @@
         "products_to_show": 8,
         "scheme": "cream",
         "padding_top": 48,
-        "padding_bottom": 96
+        "padding_bottom": 48
       },
       "block_order": [
         "tab_0",
@@ -324,6 +294,223 @@
         "tab_2",
         "tab_3"
       ]
+    },
+    "edit": {
+      "type": "sss-editorial-tiles",
+      "blocks": {
+        "tile_0": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-fleece-cream-2.jpg",
+            "focal": "object-position: center top",
+            "label": "New in",
+            "heading": "The St Ives Fleece",
+            "button": "Shop fleeces",
+            "link": "shopify://collections/fleeces"
+          },
+          "blocks": {}
+        },
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-hoodie-sand-back.jpg",
+            "focal": "object-position: center",
+            "label": "Own label",
+            "heading": "Hoodies with the harbour on the back",
+            "button": "Shop hoodies",
+            "link": "shopify://collections/hoodies"
+          },
+          "blocks": {}
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/ella-woven-sliders-cream.jpg",
+            "focal": "object-position: center",
+            "label": "Footwear",
+            "heading": "Beach-ready sliders & hi-tops",
+            "button": "Shop footwear",
+            "link": "shopify://collections/footwear"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "The coastal edit",
+        "heading": "Dressed for St Ives weather",
+        "ratio": "4 / 5",
+        "scheme": "cream",
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "block_order": [
+        "tile_0",
+        "tile_1",
+        "tile_2"
+      ]
+    },
+    "buy": {
+      "type": "featured-product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_featured-product-information-carousel",
+          "static": true,
+          "settings": {
+            "constrain_to_viewport": false,
+            "media_fit": "cover",
+            "media_radius": 14,
+            "extend_media": false,
+            "hide_variants": false,
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 56
+          }
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "gap": 20,
+            "sticky_details_desktop": true,
+            "padding-block-start": 8,
+            "padding-block-end": 8
+          },
+          "blocks": {
+            "header": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 10,
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit"
+              },
+              "blocks": {
+                "eyebrow": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Our signature hoodie</p>",
+                    "width": "100%",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>{{ closest.product.title }}</h3>",
+                    "width": "100%",
+                    "type_preset": "h2",
+                    "wrap": "balance"
+                  },
+                  "blocks": {}
+                },
+                "price": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": true,
+                    "show_tax_info": false,
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "width": "100%"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "eyebrow",
+                "title",
+                "price"
+              ]
+            },
+            "description": {
+              "type": "product-description",
+              "settings": {
+                "text": "{{ closest.product.description }}",
+                "width": "100%",
+                "type_preset": "rte"
+              },
+              "blocks": {}
+            },
+            "variants": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "variant_style_class": "default",
+                "selected_variant_style_class": "default"
+              },
+              "blocks": {}
+            },
+            "buy": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "show_pickup_availability": false,
+                "gift_card_form": true
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {
+                    "input_style": "default"
+                  }
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button"
+                  }
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {}
+                }
+              },
+              "block_order": []
+            },
+            "details": {
+              "type": "button",
+              "settings": {
+                "label": "View full details",
+                "link": "shopify://products/st-ives-hoodie",
+                "style_class": "button-unstyled",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "header",
+            "description",
+            "variants",
+            "buy",
+            "details"
+          ]
+        }
+      },
+      "settings": {
+        "product": "st-ives-hoodie",
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": true,
+        "gap": 48,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "block_order": []
     },
     "story": {
       "type": "media-with-content",
@@ -442,111 +629,6 @@
         "look_1"
       ]
     },
-    "spotlight": {
-      "type": "featured-product",
-      "blocks": {
-        "media": {
-          "type": "_media-without-appearance",
-          "static": true,
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/st-ives-hoodie-sand-back.jpg",
-            "image_position": "cover"
-          }
-        },
-        "featured-product": {
-          "type": "_featured-product",
-          "static": true,
-          "blocks": {
-            "featured-product-title": {
-              "type": "product-title",
-              "static": true,
-              "settings": {
-                "type_preset": "h3",
-                "width": "100%"
-              }
-            },
-            "featured-product-price": {
-              "type": "_featured-product-price",
-              "static": true,
-              "settings": {
-                "type_preset": "paragraph"
-              }
-            },
-            "featured-product-gallery": {
-              "type": "_featured-product-gallery",
-              "static": true,
-              "settings": {
-                "image_ratio": "portrait"
-              }
-            },
-            "featured-product-swatches": {
-              "type": "swatches",
-              "static": true,
-              "settings": {}
-            }
-          },
-          "block_order": [],
-          "settings": {}
-        }
-      },
-      "settings": {
-        "product": "st-ives-hoodie",
-        "layout": "media-right",
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 80,
-        "padding-block-end": 80
-      },
-      "block_order": []
-    },
-    "promise": {
-      "type": "sss-promise-banner",
-      "blocks": {
-        "promise_0": {
-          "type": "promise",
-          "settings": {
-            "icon": "pin",
-            "title": "Designed in St Ives",
-            "text": "Own-label clothing from our shop in Cornwall."
-          },
-          "blocks": {}
-        },
-        "promise_1": {
-          "type": "promise",
-          "settings": {
-            "icon": "shirt",
-            "title": "Sizes XS to XXL",
-            "text": "Relaxed, roomy fits for every body."
-          },
-          "blocks": {}
-        },
-        "promise_2": {
-          "type": "promise",
-          "settings": {
-            "icon": "heart",
-            "title": "Real people, real help",
-            "text": "Questions about sizing? Just get in touch."
-          },
-          "blocks": {}
-        }
-      },
-      "settings": {
-        "image": "shopify://shop_images/tie-dye-sunset-hoodie.jpg",
-        "overlay": 55,
-        "eyebrow": "Our promise",
-        "heading": "Made for life by the sea",
-        "button_label": "Shop the collection",
-        "button_link": "shopify://collections/all",
-        "scheme": "cream",
-        "padding_top": 0,
-        "padding_bottom": 96
-      },
-      "block_order": [
-        "promise_0",
-        "promise_1",
-        "promise_2"
-      ]
-    },
     "faq": {
       "type": "sss-faq",
       "blocks": {
@@ -592,6 +674,7 @@
         }
       },
       "settings": {
+        "anchor": "",
         "eyebrow": "Help",
         "heading": "Questions, answered",
         "text": "<p>Everything you need to know before you order.</p>",
@@ -613,13 +696,13 @@
   },
   "order": [
     "hero",
-    "marquee",
+    "trust",
     "categories",
     "bestsellers",
+    "edit",
+    "buy",
     "story",
     "look",
-    "spotlight",
-    "promise",
     "faq"
   ]
 }

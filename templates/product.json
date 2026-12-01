@@ -18,8 +18,8 @@
           "settings": {
             "media_presentation": "grid",
             "media_columns": "two",
-            "image_gap": 4,
-            "large_first_image": true,
+            "image_gap": 8,
+            "large_first_image": false,
             "icons_style": "arrow",
             "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
@@ -83,7 +83,12 @@
                     "show_sale_price_first": true,
                     "show_installments": true,
                     "show_tax_info": true,
-                    "type_preset": "h5",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1.25rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
                     "width": "100%"
                   },
                   "blocks": {}
@@ -153,98 +158,23 @@
               "block_order": []
             },
             "trust": {
-              "type": "group",
+              "type": "sss-buy-trust",
               "settings": {
-                "content_direction": "column",
-                "gap": 10,
-                "width": "fill",
-                "width_mobile": "fill",
-                "height": "fit",
-                "padding-block-start": 4
-              },
-              "blocks": {
-                "t1": {
-                  "type": "group",
-                  "settings": {
-                    "content_direction": "row",
-                    "vertical_on_mobile": false,
-                    "vertical_alignment": "center",
-                    "gap": 10,
-                    "width": "fill",
-                    "width_mobile": "fill",
-                    "height": "fit"
-                  },
-                  "blocks": {
-                    "icon": {
-                      "type": "icon",
-                      "settings": {
-                        "icon": "map_pin",
-                        "width": 20
-                      },
-                      "blocks": {}
-                    },
-                    "label": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Designed in St Ives, Cornwall</p>",
-                        "width": "fit-content",
-                        "type_preset": "paragraph"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "icon",
-                    "label"
-                  ]
-                },
-                "t2": {
-                  "type": "group",
-                  "settings": {
-                    "content_direction": "row",
-                    "vertical_on_mobile": false,
-                    "vertical_alignment": "center",
-                    "gap": 10,
-                    "width": "fill",
-                    "width_mobile": "fill",
-                    "height": "fit"
-                  },
-                  "blocks": {
-                    "icon": {
-                      "type": "icon",
-                      "settings": {
-                        "icon": "lock",
-                        "width": 20
-                      },
-                      "blocks": {}
-                    },
-                    "label": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Secure checkout</p>",
-                        "width": "fit-content",
-                        "type_preset": "paragraph"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "icon",
-                    "label"
-                  ]
-                }
-              },
-              "block_order": [
-                "t1",
-                "t2"
-              ]
-            },
-            "description": {
-              "type": "product-description",
-              "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "type_preset": "rte"
+                "icon_1": "pin",
+                "title_1": "Designed in St Ives",
+                "text_1": "Own label, Cornish shop",
+                "icon_2": "lock",
+                "title_2": "Secure checkout",
+                "text_2": "Trusted payment providers",
+                "icon_3": "shirt",
+                "title_3": "Relaxed fit",
+                "text_3": "Roomy, easy-to-wear cuts",
+                "icon_4": "chat",
+                "title_4": "Friendly help",
+                "text_4": "Real people, quick replies",
+                "help_text": "Not sure about sizing?",
+                "help_link_label": "Message us",
+                "help_link": "shopify://pages/contact"
               },
               "blocks": {}
             },
@@ -257,6 +187,28 @@
                 "type_preset": "h6"
               },
               "blocks": {
+                "details": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Description",
+                    "open_by_default": true,
+                    "icon": "none"
+                  },
+                  "blocks": {
+                    "body": {
+                      "type": "product-description",
+                      "settings": {
+                        "text": "{{ closest.product.description }}",
+                        "width": "100%",
+                        "type_preset": "rte"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "body"
+                  ]
+                },
                 "size": {
                   "type": "_accordion-row",
                   "settings": {
@@ -268,7 +220,7 @@
                     "body": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Clothing comes in sizes XS to XXL (see the size options above for this item). Footwear is in UK sizes. Not sure which size to choose? <a href=\"/pages/contact\">Get in touch</a> and we will help.</p>",
+                        "text": "<p>Clothing comes in sizes XS to XXL (see the size options above for this item) with a relaxed, roomy fit. Footwear is in UK sizes. Between sizes or unsure? <a href=\"/pages/contact\">Message us</a> and we will help you choose.</p>",
                         "width": "100%",
                         "type_preset": "rte"
                       },
@@ -290,7 +242,29 @@
                     "body": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Delivery options and costs are shown at checkout. For returns and exchanges, please see our <a href=\"/policies/refund-policy\">returns policy</a>.</p>",
+                        "text": "<p>Delivery options, costs and estimated times are shown at checkout before you pay. For returns and exchanges, please see our <a href=\"/policies/refund-policy\">returns policy</a>.</p>",
+                        "width": "100%",
+                        "type_preset": "rte"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "body"
+                  ]
+                },
+                "care": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Care",
+                    "open_by_default": false,
+                    "icon": "none"
+                  },
+                  "blocks": {
+                    "body": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Follow the care label inside each item. Washing inside out at a low temperature helps keep prints looking their best.</p>",
                         "width": "100%",
                         "type_preset": "rte"
                       },
@@ -303,8 +277,10 @@
                 }
               },
               "block_order": [
+                "details",
                 "size",
-                "delivery"
+                "delivery",
+                "care"
               ]
             }
           },
@@ -315,7 +291,6 @@
             "inventory",
             "buy",
             "trust",
-            "description",
             "info"
           ]
         }
@@ -330,6 +305,86 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 24,
         "padding-block-end": 64
+      },
+      "block_order": []
+    },
+    "story": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/st-ives-hoodie-sand-back.jpg",
+            "image_position": "cover"
+          }
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 20
+          },
+          "blocks": {
+            "caption": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Why Sand Sea &amp; Surf</p>",
+                "width": "100%",
+                "type_preset": "h6"
+              },
+              "blocks": {}
+            },
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Designed by the harbour in St Ives</h2>",
+                "width": "100%",
+                "type_preset": "h2",
+                "wrap": "balance"
+              },
+              "blocks": {}
+            },
+            "body": {
+              "type": "text",
+              "settings": {
+                "text": "<p>We are an independent shop in St Ives, Cornwall. Our own-label hoodies, sweatshirts and fleeces carry designs inspired by the harbour, the lighthouse and the waves we see every day, made for salty air, windy walks and cool evenings by the sea.</p>",
+                "width": "100%",
+                "type_preset": "rte",
+                "max_width": "narrow"
+              },
+              "blocks": {}
+            },
+            "cta": {
+              "type": "button",
+              "settings": {
+                "label": "Shop all clothing",
+                "link": "shopify://collections/clothing",
+                "style_class": "button-secondary",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "caption",
+            "heading",
+            "body",
+            "cta"
+          ]
+        }
+      },
+      "settings": {
+        "media_position": "right",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "section_width": "full-width",
+        "extend_media": true,
+        "background_color": "{{ settings.color_palette.color2 }}"
       },
       "block_order": []
     },
@@ -372,14 +427,26 @@
         "heading": "Pair it with",
         "products_to_show": 8,
         "scheme": "white",
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 88,
+        "padding_bottom": 72
       },
       "block_order": [
         "tab_0",
         "tab_1",
         "tab_2"
       ]
+    },
+    "recent": {
+      "type": "sss-recently-viewed",
+      "settings": {
+        "eyebrow": "Still thinking?",
+        "heading": "Recently viewed",
+        "limit": 4,
+        "scheme": "cream",
+        "padding_top": 72,
+        "padding_bottom": 24
+      },
+      "blocks": {}
     },
     "faq": {
       "type": "sss-faq",
@@ -426,6 +493,7 @@
         }
       },
       "settings": {
+        "anchor": "",
         "eyebrow": "Help",
         "heading": "Good to know",
         "text": "",
@@ -433,7 +501,7 @@
         "contact_link": "shopify://pages/contact",
         "open_first": false,
         "scheme": "cream",
-        "padding_top": 80,
+        "padding_top": 72,
         "padding_bottom": 96
       },
       "block_order": [
@@ -447,7 +515,9 @@
   },
   "order": [
     "main",
+    "story",
     "more",
+    "recent",
     "faq"
   ]
 }

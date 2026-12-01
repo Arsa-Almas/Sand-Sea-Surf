@@ -102,18 +102,26 @@
                 "width": "100%"
               },
               "blocks": {}
+            },
+            "swatches": {
+              "type": "custom-liquid",
+              "settings": {
+                "custom_liquid": "{% render 'sss-swatches', product: closest.product %}"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "gallery",
             "title",
-            "price"
+            "price",
+            "swatches"
           ]
         }
       },
       "settings": {
         "layout_type": "grid",
-        "product_card_size": "large",
+        "product_card_size": "medium",
         "mobile_product_card_size": "small",
         "enable_infinite_scroll": true,
         "products_per_page": 24,

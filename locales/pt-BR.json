@@ -401,6 +401,8 @@
       }
     },
     "carousel": {
+      "shop_all": "Shop all",
+      "count": {"one":"{{ count }} style","other":"{{ count }} styles"},
       "previous": "Previous",
       "next": "Next",
       "products": "Products"
@@ -415,12 +417,16 @@
       "rating": "Rated {{ rating }} out of 5"
     },
     "cart": {
+      "secure_checkout": "Secure checkout with trusted payment providers",
+      "empty_text": "Cosy hoodies, harbour fleeces and beach-ready footwear are waiting. Start with a category:",
+      "popular_heading": "Popular right now",
       "free_delivery_remaining": "You are {{ amount }} away from free delivery",
       "free_delivery_unlocked": "You have unlocked free delivery",
       "free_delivery_progress": "Free delivery progress",
       "upsell_heading": "Complete your coastal look"
     },
     "footer": {
+      "no_spam": "No spam, just the good stuff. Unsubscribe any time.",
       "newsletter_label": "Email address",
       "subscribe": "Subscribe",
       "subscribed": "Thanks for signing up.",

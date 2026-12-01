@@ -67,6 +67,16 @@
                   {% render 'sss-product-card', product: product %}
                 </li>
               {%- endfor -%}
+              <li class="sss-scroller__item">
+                <a class="sss-endcard" href="{{ collection.url }}">
+                  <span class="sss-endcard__count">{{ 'sss.carousel.count' | t: count: collection.products_count }}</span>
+                  <span class="sss-endcard__title">{{ block.settings.label | default: collection.title | escape }}</span>
+                  <span class="sss-endcard__cta">
+                    {{- 'sss.carousel.shop_all' | t -}}
+                    {% render 'sss-icon', name: 'arrow-right', size: 16 %}
+                  </span>
+                </a>
+              </li>
             {%- else -%}
               {%- for i in (1..4) -%}
                 <li class="sss-scroller__item">
@@ -103,6 +113,55 @@
 <script src="{{ 'sss-components.js' | asset_url }}" type="module" fetchpriority="low"></script>
 
 {% stylesheet %}
+  .sss-endcard {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    aspect-ratio: 4 / 5;
+    padding: clamp(20px, 2.5vw, 32px);
+    border-radius: var(--sss-radius);
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgb(228 220 206 / 0.18), transparent 60%),
+      var(--sss-navy);
+    color: var(--sss-cream);
+    text-decoration: none;
+    transition: transform 0.4s var(--sss-ease);
+  }
+
+  .sss-endcard:hover { transform: translateY(-3px); }
+  .sss-endcard:focus-visible { outline: 2px solid var(--sss-navy); outline-offset: 4px; }
+
+  .sss-endcard__count {
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .sss-endcard__title {
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem);
+    line-height: 1.05;
+  }
+
+  .sss-endcard__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-top: 8px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid currentColor;
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
   .sss-tabs__list {
     display: flex;
     flex-wrap: wrap;

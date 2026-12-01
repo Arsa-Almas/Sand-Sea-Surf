@@ -1,0 +1,82 @@
+{% doc %}
+  Colour swatch dots for product cards: one dot per value of the product's Colour/Color option (max 5,
+  then "+N"). Uses Shopify's swatch colour when the option value has one, otherwise a built-in map of
+  common colour names. Renders nothing for single-colour products.
+
+  @param {product} product - The product
+
+  @example
+  {% render 'sss-swatches', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign colour_option = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'colour' or option_name == 'color'
+      assign colour_option = option
+    endif
+  endfor
+-%}
+
+{%- if colour_option and colour_option.values.size > 1 -%}
+  <div class="sss-card__swatches">
+    <span class="visually-hidden-sss">{{ 'sss.card.colours' | t: count: colour_option.values.size }}:</span>
+    {%- for value in colour_option.values limit: 5 -%}
+      {%- liquid
+        assign swatch = value.swatch.color
+        if swatch == blank
+          assign key = value | downcase | strip
+          case key
+            when 'black'
+              assign swatch = '#1d1d1f'
+            when 'white'
+              assign swatch = '#ffffff'
+            when 'cream', 'ivory', 'ecru'
+              assign swatch = '#efe8da'
+            when 'beige', 'stone'
+              assign swatch = '#d8c7a8'
+            when 'sand'
+              assign swatch = '#bdb39f'
+            when 'navy'
+              assign swatch = '#1f2f4a'
+            when 'blue'
+              assign swatch = '#3a6fb5'
+            when 'green', 'sage'
+              assign swatch = '#6f9a83'
+            when 'grey', 'gray'
+              assign swatch = '#b9bcbf'
+            when 'charcoal'
+              assign swatch = '#45484c'
+            when 'red'
+              assign swatch = '#b5462f'
+            when 'pink'
+              assign swatch = '#e7b5bd'
+            when 'sunset'
+              assign swatch = 'linear-gradient(180deg, #f3b49a, #e8e07a 50%, #6fb4b4)'
+            else
+              assign swatch = '#d9d4ca'
+          endcase
+        endif
+      -%}
+      <span class="sss-card__swatch" style="--sss-swatch: {{ swatch }};" title="{{ value | escape }}"><span class="visually-hidden-sss">{{ value | escape }}</span></span>
+    {%- endfor -%}
+    {%- if colour_option.values.size > 5 -%}
+      <span class="sss-card__swatch-more">+{{ colour_option.values.size | minus: 5 }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .sss-card__swatches { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+
+  .sss-card__swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--sss-swatch);
+    box-shadow: inset 0 0 0 1px rgb(15 42 58 / 0.18), 0 0 0 2px var(--sss-bg, #fff), 0 0 0 3px rgb(15 42 58 / 0.1);
+  }
+
+  .sss-card__swatch-more { font-size: 0.75rem; color: var(--sss-muted, inherit); }
+{% endstylesheet %}

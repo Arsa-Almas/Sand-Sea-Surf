@@ -17,7 +17,7 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Designed in St Ives, Cornwall",
+            "text": "Independent shop · Designed in St Ives, Cornwall",
             "link": "shopify://collections/all",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
@@ -38,11 +38,11 @@
           },
           "blocks": {}
         },
-        "announcement_footwear": {
+        "announcement_help": {
           "type": "_announcement",
           "settings": {
-            "text": "Beach-ready sliders and platform hi-tops",
-            "link": "shopify://collections/footwear",
+            "text": "Not sure of your size? Message us, we are happy to help",
+            "link": "shopify://pages/contact",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
             "letter_spacing": "loose",
@@ -54,11 +54,11 @@
       "block_order": [
         "announcement_BxgCk9",
         "announcement_fleece",
-        "announcement_footwear"
+        "announcement_help"
       ],
       "name": "t:names.announcement_bar",
       "settings": {
-        "speed": 5,
+        "speed": 6,
         "section_width": "full-width",
         "background_color": "{{ settings.color_palette.foreground }}",
         "divider_width": 0,
@@ -102,8 +102,8 @@
         }
       },
       "settings": {
-        "logo_position": "center",
-        "menu_position": "left",
+        "logo_position": "left",
+        "menu_position": "center",
         "menu_row": "top",
         "show_search": true,
         "search_position": "right",

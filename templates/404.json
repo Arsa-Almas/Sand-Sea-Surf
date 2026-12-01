@@ -193,12 +193,20 @@
                 "width": "100%"
               },
               "blocks": {}
+            },
+            "swatches": {
+              "type": "custom-liquid",
+              "settings": {
+                "custom_liquid": "{% render 'sss-swatches', product: closest.product %}"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "gallery",
             "title",
-            "price"
+            "price",
+            "swatches"
           ]
         }
       },

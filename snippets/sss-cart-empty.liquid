@@ -1,0 +1,60 @@
+{% doc %}
+  Empty cart drawer content below Horizon's "Your cart is empty" + continue button: a short line, quick
+  links to the main menu's collections, and a few popular products from the cart upsell collection.
+
+  @example
+  {% render 'sss-cart-empty' %}
+{% enddoc %}
+
+{%- liquid
+  assign menu = linklists['main-menu']
+  assign popular = settings.sss_cart_upsell_collection
+-%}
+
+<div class="sss-cart-empty">
+  <p class="sss-cart-empty__text">{{ 'sss.cart.empty_text' | t }}</p>
+
+  {%- if menu.links.size > 0 -%}
+    <ul class="sss-cart-empty__links" role="list">
+      {%- for link in menu.links -%}
+        {%- if link.type == 'collection_link' or link.type == 'collections_link' or link.type == 'catalog_link' -%}
+          <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if popular != blank and popular.products_count > 0 -%}
+    <div class="sss-cart-empty__popular">
+      <h3 class="sss-upsell__heading">{{ 'sss.cart.popular_heading' | t }}</h3>
+      <ul class="sss-upsell__grid" role="list">
+        {%- for product in popular.products limit: 3 -%}
+          {% render 'sss-cart-mini-card', product: product %}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .sss-cart-empty { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; padding: 8px var(--cart-drawer-padding, 20px) 32px; text-align: center; }
+  .sss-cart-empty__text { margin: 0; max-width: 32ch; font-size: 0.9375rem; line-height: 1.55; opacity: 0.8; }
+
+  .sss-cart-empty__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .sss-cart-empty__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid rgb(15 42 58 / 0.2);
+    border-radius: var(--sss-pill);
+    color: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .sss-cart-empty__links a:hover { background: var(--sss-navy); border-color: var(--sss-navy); color: var(--sss-cream); }
+
+  .sss-cart-empty__popular { width: 100%; margin-top: 12px; padding-top: 24px; border-top: 1px solid rgb(15 42 58 / 0.1); text-align: left; }
+{% endstylesheet %}
