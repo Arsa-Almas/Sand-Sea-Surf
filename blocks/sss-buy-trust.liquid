@@ -1,0 +1,156 @@
+{% doc %}
+  Reassurance panel for the product buy box: up to four icon + title + short line items in a 2x2 grid,
+  and an optional help line with a link (e.g. "Not sure about sizing? Message us"). Sits under the buy
+  buttons, where doubts about fit, delivery and safety stop people adding to cart.
+{% enddoc %}
+
+{%- liquid
+  assign count = 0
+  for i in (1..4)
+    assign title_key = 'title_' | append: i
+    if block.settings[title_key] != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+
+<div class="sss-buy-trust" {{ block.shopify_attributes }}>
+  {%- if count > 0 -%}
+    <ul class="sss-buy-trust__grid" role="list">
+      {%- for i in (1..4) -%}
+        {%- liquid
+          assign icon_key = 'icon_' | append: i
+          assign title_key = 'title_' | append: i
+          assign text_key = 'text_' | append: i
+        -%}
+        {%- if block.settings[title_key] != blank -%}
+          <li class="sss-buy-trust__item">
+            {% render 'sss-icon', name: block.settings[icon_key], size: 22 %}
+            <span>
+              <strong>{{ block.settings[title_key] | escape }}</strong>
+              {%- if block.settings[text_key] != blank -%}
+                <span>{{ block.settings[text_key] | escape }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if block.settings.help_text != blank -%}
+    <p class="sss-buy-trust__help">
+      {% render 'sss-icon', name: 'ruler', size: 18 %}
+      <span>
+        {{ block.settings.help_text | escape }}
+        {%- if block.settings.help_link != blank and block.settings.help_link_label != blank %}
+          <a href="{{ block.settings.help_link }}">{{ block.settings.help_link_label | escape }}</a>
+        {%- endif -%}
+      </span>
+    </p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .sss-buy-trust { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+  .sss-buy-trust__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgb(15 42 58 / 0.1);
+    border-radius: var(--sss-radius-sm, 8px);
+    background: rgb(15 42 58 / 0.1);
+    list-style: none;
+  }
+
+  .sss-buy-trust__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--sss-white, #fff);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .sss-buy-trust__item .sss-icon { flex: none; margin-top: 1px; }
+  .sss-buy-trust__item > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .sss-buy-trust__item strong { font-weight: 600; }
+  .sss-buy-trust__item strong + span { opacity: 0.72; }
+
+  .sss-buy-trust__help {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: var(--sss-radius-sm, 8px);
+    background: var(--sss-sand);
+    font-size: 0.875rem;
+  }
+
+  .sss-buy-trust__help .sss-icon { flex: none; }
+  .sss-buy-trust__help a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 379px) {
+    .sss-buy-trust__grid { grid-template-columns: 1fr; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS buy box trust",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select", "id": "icon_1", "label": "Item 1 icon", "default": "pin",
+      "options": [
+        { "value": "pin", "label": "Location" }, { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" },
+        { "value": "lock", "label": "Secure" }, { "value": "chat", "label": "Help" }, { "value": "shirt", "label": "Clothing" },
+        { "value": "ruler", "label": "Sizing" }, { "value": "heart", "label": "Heart" }, { "value": "check", "label": "Tick" }
+      ]
+    },
+    { "type": "text", "id": "title_1", "label": "Item 1 title", "default": "Designed in St Ives" },
+    { "type": "text", "id": "text_1", "label": "Item 1 text" },
+    {
+      "type": "select", "id": "icon_2", "label": "Item 2 icon", "default": "lock",
+      "options": [
+        { "value": "pin", "label": "Location" }, { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" },
+        { "value": "lock", "label": "Secure" }, { "value": "chat", "label": "Help" }, { "value": "shirt", "label": "Clothing" },
+        { "value": "ruler", "label": "Sizing" }, { "value": "heart", "label": "Heart" }, { "value": "check", "label": "Tick" }
+      ]
+    },
+    { "type": "text", "id": "title_2", "label": "Item 2 title", "default": "Secure checkout" },
+    { "type": "text", "id": "text_2", "label": "Item 2 text" },
+    {
+      "type": "select", "id": "icon_3", "label": "Item 3 icon", "default": "truck",
+      "options": [
+        { "value": "pin", "label": "Location" }, { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" },
+        { "value": "lock", "label": "Secure" }, { "value": "chat", "label": "Help" }, { "value": "shirt", "label": "Clothing" },
+        { "value": "ruler", "label": "Sizing" }, { "value": "heart", "label": "Heart" }, { "value": "check", "label": "Tick" }
+      ]
+    },
+    { "type": "text", "id": "title_3", "label": "Item 3 title" },
+    { "type": "text", "id": "text_3", "label": "Item 3 text" },
+    {
+      "type": "select", "id": "icon_4", "label": "Item 4 icon", "default": "return",
+      "options": [
+        { "value": "pin", "label": "Location" }, { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" },
+        { "value": "lock", "label": "Secure" }, { "value": "chat", "label": "Help" }, { "value": "shirt", "label": "Clothing" },
+        { "value": "ruler", "label": "Sizing" }, { "value": "heart", "label": "Heart" }, { "value": "check", "label": "Tick" }
+      ]
+    },
+    { "type": "text", "id": "title_4", "label": "Item 4 title" },
+    { "type": "text", "id": "text_4", "label": "Item 4 text" },
+    { "type": "header", "content": "Help line" },
+    { "type": "text", "id": "help_text", "label": "Text", "default": "Not sure about sizing?" },
+    { "type": "text", "id": "help_link_label", "label": "Link label", "default": "Message us" },
+    { "type": "url", "id": "help_link", "label": "Link" }
+  ],
+  "presets": [{ "name": "SSS buy box trust" }]
+}
+{% endschema %}

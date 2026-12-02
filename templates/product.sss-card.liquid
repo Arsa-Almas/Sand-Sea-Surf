@@ -1,0 +1,6 @@
+{%- comment -%}
+  Alternate product view used by <sss-recently-viewed>: returns only the Sand Sea & Surf product card
+  (fetched as /products/<handle>?view=sss-card).
+{%- endcomment -%}
+{%- layout none -%}
+{%- render 'sss-product-card', product: product -%}

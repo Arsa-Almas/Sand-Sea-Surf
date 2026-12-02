@@ -2117,5 +2117,27 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Cart extras",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Extras shown in the cart drawer."
+      },
+      {
+        "type": "number",
+        "id": "sss_free_delivery_threshold",
+        "label": "Free delivery threshold",
+        "info": "Whole amount in the shop currency (e.g. 50 for £50). Shows a progress bar in the cart drawer. 0 hides it.",
+        "default": 0
+      },
+      {
+        "type": "collection",
+        "id": "sss_cart_upsell_collection",
+        "label": "\"Complete your look\" collection",
+        "info": "Up to 3 products not already in the cart are suggested in the drawer."
+      }
+    ]
   }
 ]

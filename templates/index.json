@@ -6,280 +6,851 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "hero": {
+      "type": "sss-hero-slider",
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "slide_0": {
+          "type": "slide",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "image": "shopify://shop_images/st-ives-fleece-cream-1.jpg",
+            "focal": "object-position: center 30%",
+            "align": "center",
+            "label": "New in · St Ives Fleece",
+            "heading": "Made for the Cornish coast",
+            "text": "Cosy fleeces, hoodies and beach-ready footwear, designed in St Ives.",
+            "button_1": "Shop fleeces",
+            "link_1": "shopify://collections/fleeces",
+            "button_2": "Shop all",
+            "link_2": "shopify://collections/all"
           },
           "blocks": {}
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "slide_1": {
+          "type": "slide",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
+            "image": "shopify://shop_images/st-ives-hoodie-green-back.jpg",
+            "focal": "object-position: center top",
+            "align": "left",
+            "label": "Own label",
+            "heading": "The harbour, on your back",
+            "text": "Our St Ives hoodies carry a sun-and-wave arch print inspired by the view from the harbour.",
+            "button_1": "Shop hoodies",
+            "link_1": "shopify://collections/hoodies",
+            "button_2": "",
+            "link_2": ""
+          },
+          "blocks": {}
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/tie-dye-sunset-hoodie.jpg",
+            "focal": "object-position: center top",
+            "align": "center",
+            "label": "Tie dye",
+            "heading": "Sunset colours, every day",
+            "text": "Hand-dyed looks in sunset and ocean blue.",
+            "button_1": "Shop clothing",
+            "link_1": "shopify://collections/clothing",
+            "button_2": "Shop footwear",
+            "link_2": "shopify://collections/footwear"
           },
           "blocks": {}
         }
+      },
+      "settings": {
+        "label": "Featured collections",
+        "height": "standard",
+        "autoplay": true,
+        "interval": 6,
+        "overlay": 30
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
-      "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
-      }
+        "slide_0",
+        "slide_1",
+        "slide_2"
+      ]
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+    "trust": {
+      "type": "sss-trust-bar",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
+        "item_0": {
+          "type": "item",
+          "settings": {
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "text": "Own-label clothing from our Cornish shop",
+            "link": ""
+          },
+          "blocks": {}
+        },
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "shirt",
+            "title": "Sizes XS to XXL",
+            "text": "Relaxed, roomy fits for every body",
+            "link": ""
+          },
+          "blocks": {}
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Pay safely with trusted providers",
+            "link": ""
+          },
+          "blocks": {}
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Real people, real help",
+            "text": "Sizing questions? Message us",
+            "link": "shopify://pages/contact"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "heading": "",
+        "bordered": true,
+        "scheme": "white",
+        "padding_top": 28,
+        "padding_bottom": 28
+      },
+      "block_order": [
+        "item_0",
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "circles": {
+      "type": "sss-category-circles",
+      "blocks": {
+        "circle_0": {
+          "type": "circle",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-fleece-black-1.jpg",
+            "focal": "object-position: center 25%",
+            "title": "Shop all"
+          },
+          "blocks": {}
+        },
+        "circle_1": {
+          "type": "circle",
+          "settings": {
+            "collection": "hoodies",
+            "focal": "object-position: center 25%",
+            "title": "Hoodies"
+          },
+          "blocks": {}
+        },
+        "circle_2": {
+          "type": "circle",
+          "settings": {
+            "collection": "sweatshirts-quarter-zips",
+            "focal": "object-position: center 25%",
+            "title": "Sweatshirts"
+          },
+          "blocks": {}
+        },
+        "circle_3": {
+          "type": "circle",
+          "settings": {
+            "collection": "fleeces",
+            "focal": "object-position: center 25%",
+            "title": "Fleeces"
+          },
+          "blocks": {}
+        },
+        "circle_4": {
+          "type": "circle",
+          "settings": {
+            "collection": "footwear",
+            "focal": "object-position: center",
+            "title": "Footwear"
+          },
+          "blocks": {}
+        },
+        "circle_5": {
+          "type": "circle",
+          "settings": {
+            "collection": "hats-accessories",
+            "focal": "object-position: center top",
+            "title": "Hats & Accessories"
+          },
+          "blocks": {}
+        },
+        "circle_6": {
+          "type": "circle",
+          "settings": {
+            "collection": "clothing",
+            "image": "shopify://shop_images/sss-quarter-zip-grey.jpg",
+            "focal": "object-position: center 25%",
+            "title": "All clothing"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "heading": "",
+        "scheme": "cream",
+        "padding_top": 56,
+        "padding_bottom": 16
+      },
+      "block_order": [
+        "circle_0",
+        "circle_1",
+        "circle_2",
+        "circle_3",
+        "circle_4",
+        "circle_5",
+        "circle_6"
+      ]
+    },
+    "bestsellers": {
+      "type": "sss-collection-tabs",
+      "blocks": {
+        "tab_0": {
+          "type": "tab",
+          "settings": {
+            "collection": "clothing",
+            "label": "Clothing",
+            "show_link": true,
+            "link_label": "Shop all clothing"
+          },
+          "blocks": {}
+        },
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "collection": "footwear",
+            "label": "Footwear",
+            "show_link": true,
+            "link_label": "Shop all footwear"
+          },
+          "blocks": {}
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "collection": "hats-accessories",
+            "label": "Accessories",
+            "show_link": true,
+            "link_label": "Shop all accessories"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Most loved",
+        "heading": "Our bestsellers",
+        "products_to_show": 8,
+        "scheme": "cream",
+        "padding_top": 64,
+        "padding_bottom": 48
+      },
+      "block_order": [
+        "tab_0",
+        "tab_1",
+        "tab_2"
+      ]
+    },
+    "finder": {
+      "type": "sss-product-finder",
+      "blocks": {
+        "cat_0": {
+          "type": "category",
+          "settings": {
+            "collection": "hoodies",
+            "label": "hoodies"
+          },
+          "blocks": {}
+        },
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "collection": "sweatshirts-quarter-zips",
+            "label": "sweatshirts"
+          },
+          "blocks": {}
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "collection": "fleeces",
+            "label": "fleeces"
+          },
+          "blocks": {}
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "collection": "footwear",
+            "label": "footwear"
+          },
+          "blocks": {}
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "collection": "clothing",
+            "label": "anything cosy"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Find your fit",
+        "heading": "Not sure where to start?",
+        "sizes": "XS, S, M, L, XL, XXL, UK 3, UK 4, UK 5, UK 6, UK 7, UK 8",
+        "button": "Show me",
+        "help": "Still stuck?",
+        "help_link_label": "Ask us about sizing",
+        "help_link": "shopify://pages/contact",
+        "image": "shopify://shop_images/tie-dye-blue-hoodie.jpg",
+        "scheme": "cream",
+        "padding_top": 32,
+        "padding_bottom": 48
+      },
+      "block_order": [
+        "cat_0",
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4"
+      ]
+    },
+    "edit": {
+      "type": "sss-editorial-tiles",
+      "blocks": {
+        "tile_0": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-fleece-cream-2.jpg",
+            "focal": "object-position: center top",
+            "label": "New in",
+            "heading": "The St Ives Fleece",
+            "button": "Shop fleeces",
+            "link": "shopify://collections/fleeces"
+          },
+          "blocks": {}
+        },
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-hoodie-sand-back.jpg",
+            "focal": "object-position: center",
+            "label": "Own label",
+            "heading": "Hoodies with the harbour on the back",
+            "button": "Shop hoodies",
+            "link": "shopify://collections/hoodies"
+          },
+          "blocks": {}
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/ella-woven-sliders-cream.jpg",
+            "focal": "object-position: center",
+            "label": "Footwear",
+            "heading": "Beach-ready sliders & hi-tops",
+            "button": "Shop footwear",
+            "link": "shopify://collections/footwear"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "The coastal edit",
+        "heading": "Dressed for St Ives weather",
+        "ratio": "4 / 5",
+        "scheme": "cream",
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "block_order": [
+        "tile_0",
+        "tile_1",
+        "tile_2"
+      ]
+    },
+    "routines": {
+      "type": "sss-collection-tabs",
+      "blocks": {
+        "tab_0": {
+          "type": "tab",
+          "settings": {
+            "collection": "hoodies",
+            "label": "Hoodies",
+            "show_link": true,
+            "link_label": "Shop all hoodies",
+            "promo_image": "shopify://shop_images/st-ives-hoodie-green-front.jpg",
+            "promo_heading": "Harbour hoodies"
+          },
+          "blocks": {}
+        },
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "collection": "sweatshirts-quarter-zips",
+            "label": "Sweatshirts",
+            "show_link": true,
+            "link_label": "Shop all sweatshirts",
+            "promo_image": "shopify://shop_images/sss-quarter-zip-black.jpg",
+            "promo_heading": "Quarter zips & crews"
+          },
+          "blocks": {}
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "collection": "fleeces",
+            "label": "Fleeces",
+            "show_link": true,
+            "link_label": "Shop all fleeces",
+            "promo_image": "shopify://shop_images/st-ives-fleece-black-2.jpg",
+            "promo_heading": "Fleeces for breezy walks"
+          },
+          "blocks": {}
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "collection": "footwear",
+            "label": "Footwear",
+            "show_link": true,
+            "link_label": "Shop all footwear",
+            "promo_image": "shopify://shop_images/urban-jacks-platform-hi-top-beige-2.jpg",
+            "promo_heading": "Sliders & hi-tops"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Shop by category",
+        "heading": "Layers for every day",
+        "products_to_show": 8,
+        "scheme": "white",
+        "padding_top": 88,
+        "padding_bottom": 88
+      },
+      "block_order": [
+        "tab_0",
+        "tab_1",
+        "tab_2",
+        "tab_3"
+      ]
+    },
+    "badges": {
+      "type": "sss-badges-band",
+      "blocks": {
+        "badge_0": {
+          "type": "badge",
+          "settings": {
+            "icon": "heart",
+            "title": "Independent shop",
+            "text": "Based in St Ives, Cornwall"
+          },
+          "blocks": {}
+        },
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "text": "Own-label prints"
+          },
+          "blocks": {}
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "wave",
+            "title": "Made for the coast",
+            "text": "Cosy, easy layers"
+          },
+          "blocks": {}
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Trusted payments"
+          },
+          "blocks": {}
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "chat",
+            "title": "Real people",
+            "text": "Help with sizing"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Why Sand Sea & Surf",
+        "heading": "A little shop with a big love for the coast",
+        "scheme": "navy",
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "block_order": [
+        "badge_0",
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ]
+    },
+    "layers": {
+      "type": "sss-layer-steps",
+      "blocks": {
+        "step_0": {
+          "type": "step",
+          "settings": {
+            "label": "Base layer",
+            "product": "sand-sea-surf-crew-neck-sweatshirt"
+          },
+          "blocks": {}
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Mid layer",
+            "product": "st-ives-hoodie"
+          },
+          "blocks": {}
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Outer layer",
+            "product": "st-ives-fleece"
+          },
+          "blocks": {}
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Finish",
+            "product": "sand-sea-surf-beanie"
+          },
+          "blocks": {}
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "On the sand",
+            "product": "ella-woven-sliders"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Style it",
+        "heading": "Build your coastal layers",
+        "text": "From a cosy base layer to sliders for the sand: everything you need for a day by the sea.",
+        "scheme": "cream",
+        "padding_top": 88,
+        "padding_bottom": 48
+      },
+      "block_order": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "story": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
           "static": true,
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
+            "media_type": "image",
+            "image": "shopify://shop_images/st-ives-hoodie-green-back.jpg",
+            "image_position": "cover"
+          }
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "gap": 20
           },
           "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
+            "caption": {
+              "type": "text",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "link",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
+                "text": "<p>Our story</p>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
+                "type_preset": "h6"
+              },
+              "blocks": {}
+            },
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Born by the harbour in St Ives</h2>",
+                "width": "100%",
+                "type_preset": "h2",
+                "wrap": "balance"
+              },
+              "blocks": {}
+            },
+            "body": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Sand Sea &amp; Surf is an independent shop in St Ives, Cornwall, selling clothing, footwear, beachwear and fancy dress. Our own-label hoodies, sweatshirts and fleeces are made for salty air, windy harbour walks and cool evenings by the sea.</p>",
+                "width": "100%",
                 "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "max_width": "narrow"
               },
               "blocks": {}
             },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
+            "cta": {
+              "type": "button",
               "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "label": "Discover our hoodies",
+                "link": "shopify://collections/hoodies",
+                "style_class": "button-secondary",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
               },
               "blocks": {}
             }
           },
           "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
+            "caption",
+            "heading",
+            "body",
+            "cta"
           ]
         }
       },
-      "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
+        "media_position": "left",
+        "media_width": "medium",
+        "media_height": "80svh",
+        "section_width": "full-width",
+        "extend_media": true,
+        "background_color": "{{ settings.color_palette.color2 }}"
+      },
+      "block_order": []
+    },
+    "look": {
+      "type": "sss-shop-the-look",
+      "blocks": {
+        "look_0": {
+          "type": "product",
+          "settings": {
+            "product": "st-ives-fleece",
+            "x": 58,
+            "y": 62
+          },
+          "blocks": {}
+        },
+        "look_1": {
+          "type": "product",
+          "settings": {
+            "product": "sand-sea-surf-beanie",
+            "x": 47,
+            "y": 9
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "image": "shopify://shop_images/st-ives-fleece-black-2.jpg",
+        "image_position": "left",
+        "eyebrow": "Shop the look",
+        "heading": "Harbour walk layers",
+        "text": "The St Ives Fleece and our embroidered beanie: everything you need for a breezy morning by the lighthouse.",
+        "scheme": "white",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "block_order": [
+        "look_0",
+        "look_1"
+      ]
+    },
+    "gallery": {
+      "type": "sss-gallery",
+      "blocks": {
+        "photo_0": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-fleece-cream-1.jpg",
+            "alt": "Cream St Ives Fleece by the harbour",
+            "link": "shopify://products/st-ives-fleece",
+            "focal": "object-position: center top"
+          },
+          "blocks": {}
+        },
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-hoodie-green-back.jpg",
+            "alt": "Green St Ives hoodie, back print",
+            "link": "shopify://products/st-ives-hoodie",
+            "focal": "object-position: center top"
+          },
+          "blocks": {}
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tie-dye-sunset-hoodie.jpg",
+            "alt": "Sunset tie dye hoodie",
+            "link": "shopify://products/st-ives-tie-dye-sunset-hoodie",
+            "focal": "object-position: center top"
+          },
+          "blocks": {}
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/sss-quarter-zip-grey.jpg",
+            "alt": "Grey quarter zip",
+            "link": "shopify://products/sand-sea-surf-quarter-zip",
+            "focal": "object-position: center top"
+          },
+          "blocks": {}
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-fleece-black-2.jpg",
+            "alt": "Black fleece and beanie",
+            "link": "shopify://products/sand-sea-surf-beanie",
+            "focal": "object-position: center top"
+          },
+          "blocks": {}
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/st-ives-hoodie-sand-front.jpg",
+            "alt": "Sand St Ives hoodie",
+            "link": "shopify://products/st-ives-hoodie",
+            "focal": "object-position: center top"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Life by the sea",
+        "heading": "Seen around St Ives",
+        "link_label": "Shop the looks",
+        "link": "shopify://collections/all",
+        "scheme": "cream",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "block_order": [
+        "photo_0",
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5"
+      ]
+    },
+    "faq": {
+      "type": "sss-faq",
+      "blocks": {
+        "q_0": {
+          "type": "question",
+          "settings": {
+            "question": "How do your sizes fit?",
+            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK sizes. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
+          },
+          "blocks": {}
+        },
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery and how long does it take?",
+            "answer": "<p>Delivery options, costs and estimated times are shown at checkout before you pay.</p>"
+          },
+          "blocks": {}
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange something?",
+            "answer": "<p>Our <a href=\"/policies/refund-policy\">returns policy</a> explains how returns and exchanges work.</p>"
+          },
+          "blocks": {}
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you have a shop in St Ives?",
+            "answer": "<p>Yes. Sand Sea &amp; Surf is an independent shop in St Ives, Cornwall, selling clothing, footwear, beachwear and fancy dress.</p>"
+          },
+          "blocks": {}
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my hoodie or fleece?",
+            "answer": "<p>Follow the care label inside each garment. Washing inside out at a low temperature helps keep prints looking their best.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "anchor": "",
+        "eyebrow": "Help",
+        "heading": "Questions, answered",
+        "text": "<p>Everything you need to know before you order.</p>",
+        "contact_label": "Contact us",
+        "contact_link": "shopify://pages/contact",
+        "open_first": false,
+        "scheme": "cream",
+        "padding_top": 88,
+        "padding_bottom": 96
+      },
+      "block_order": [
+        "q_0",
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4"
+      ]
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "hero",
+    "trust",
+    "circles",
+    "bestsellers",
+    "finder",
+    "edit",
+    "routines",
+    "badges",
+    "layers",
+    "story",
+    "look",
+    "gallery",
+    "faq"
   ]
 }

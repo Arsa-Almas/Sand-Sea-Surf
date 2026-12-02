@@ -6,71 +6,60 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
-    "main": {
-      "type": "main-page",
+    "banner": {
+      "type": "section",
       "blocks": {
-        "title": {
+        "caption": {
           "type": "text",
-          "name": "t:names.title",
           "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>",
+            "text": "<p>Sand Sea &amp; Surf &middot; St Ives</p>",
             "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "type_preset": "h6",
+            "alignment": "center"
           },
           "blocks": {}
         },
-        "content": {
+        "title": {
           "type": "text",
-          "name": "t:names.content",
           "settings": {
-            "text": "{{ closest.page.content }}",
+            "text": "<h1>{{ closest.page.title }}</h1>",
             "width": "100%",
-            "max_width": "narrow",
+            "type_preset": "h1",
             "alignment": "center",
+            "wrap": "balance"
+          },
+          "blocks": {}
+        },
+        "desc": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Questions about sizing, an order or our shop in St Ives? Send us a message and we will get back to you.</p>",
+            "width": "100%",
             "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "alignment": "center",
+            "max_width": "narrow"
           },
           "blocks": {}
         }
       },
-      "block_order": [
-        "title",
-        "content"
-      ],
       "settings": {
         "content_direction": "column",
-        "gap": 32,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 40,
-        "padding-block-end": 0
-      }
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "padding-block-start": 64,
+        "padding-block-end": 56
+      },
+      "block_order": [
+        "caption",
+        "title",
+        "desc"
+      ]
     },
     "form": {
       "type": "section",
@@ -100,7 +89,8 @@
                 "width_mobile": "fit-content",
                 "custom_width_mobile": 100
               },
-              "blocks": {}
+              "blocks": {},
+              "block_order": []
             }
           },
           "block_order": []
@@ -136,10 +126,75 @@
         "padding-block-start": 32,
         "padding-block-end": 84
       }
+    },
+    "faq": {
+      "type": "sss-faq",
+      "blocks": {
+        "q_0": {
+          "type": "question",
+          "settings": {
+            "question": "How do your sizes fit?",
+            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK sizes. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
+          },
+          "blocks": {}
+        },
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery and how long does it take?",
+            "answer": "<p>Delivery options, costs and estimated times are shown at checkout before you pay.</p>"
+          },
+          "blocks": {}
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange something?",
+            "answer": "<p>Our <a href=\"/policies/refund-policy\">returns policy</a> explains how returns and exchanges work.</p>"
+          },
+          "blocks": {}
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you have a shop in St Ives?",
+            "answer": "<p>Yes. Sand Sea &amp; Surf is an independent shop in St Ives, Cornwall, selling clothing, footwear, beachwear and fancy dress.</p>"
+          },
+          "blocks": {}
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my hoodie or fleece?",
+            "answer": "<p>Follow the care label inside each garment. Washing inside out at a low temperature helps keep prints looking their best.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "anchor": "faq",
+        "eyebrow": "Help",
+        "heading": "Questions, answered",
+        "text": "<p>A quick answer might be right here.</p>",
+        "contact_label": "Contact us",
+        "contact_link": "shopify://pages/contact",
+        "open_first": false,
+        "scheme": "cream",
+        "padding_top": 72,
+        "padding_bottom": 96
+      },
+      "block_order": [
+        "q_0",
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4"
+      ]
     }
   },
   "order": [
-    "main",
-    "form"
+    "banner",
+    "form",
+    "faq"
   ]
 }

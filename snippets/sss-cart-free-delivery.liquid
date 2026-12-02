@@ -1,0 +1,81 @@
+{% doc %}
+  Free-delivery progress bar for the cart drawer. Hidden when the threshold setting is 0 or the cart is
+  empty. Re-rendered with the drawer on every cart change, so it always reflects the current total.
+  Threshold is in the shop's currency (whole units); the comparison uses cart.total_price (pence).
+
+  @example
+  {% render 'sss-cart-free-delivery' %}
+{% enddoc %}
+
+{%- liquid
+  assign threshold = settings.sss_free_delivery_threshold | default: 0 | times: 100
+-%}
+
+{%- if threshold > 0 and cart.item_count > 0 -%}
+  {%- liquid
+    assign remaining = threshold | minus: cart.total_price
+    assign percent = cart.total_price | times: 100 | divided_by: threshold
+    if percent > 100
+      assign percent = 100
+    endif
+  -%}
+  <div class="sss-free-delivery" role="status">
+    <p class="sss-free-delivery__text">
+      {%- if remaining > 0 -%}
+        {%- assign remaining_money = remaining | money -%}
+        {{ 'sss.cart.free_delivery_remaining' | t: amount: remaining_money }}
+      {%- else -%}
+        {% render 'sss-icon', name: 'truck', size: 18 %}
+        {{ 'sss.cart.free_delivery_unlocked' | t }}
+      {%- endif -%}
+    </p>
+    <div
+      class="sss-free-delivery__bar"
+      role="progressbar"
+      aria-label="{{ 'sss.cart.free_delivery_progress' | t }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ percent }}"
+    >
+      <span style="width: {{ percent }}%;"></span>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .sss-free-delivery {
+    margin: 0 var(--cart-drawer-padding, 20px) 16px;
+    padding: 14px 16px;
+    border-radius: var(--sss-radius-sm);
+    background: var(--sss-sand);
+    color: var(--sss-navy);
+  }
+
+  .sss-free-delivery__text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .sss-free-delivery__bar {
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--sss-pill);
+    background: rgb(15 42 58 / 0.12);
+  }
+
+  .sss-free-delivery__bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--sss-sea);
+    transition: width 0.5s var(--sss-ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sss-free-delivery__bar span { transition: none; }
+  }
+{% endstylesheet %}

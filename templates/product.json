@@ -6,469 +6,758 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "product-information",
       "blocks": {
-        "disclosures_g9mWze": {
-          "type": "disclosures",
-          "name": "t:names.disclosures",
-          "settings": {
-            "heading": "Disclosures",
-            "heading_preset": "h5",
-            "open_by_default": false,
-            "icon": "caret",
-            "disclosure_heading_preset": "h6",
-            "text_color": "",
-            "dividers": true,
-            "divider_color": "{{ settings.color_palette.color2 }}",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
             "media_presentation": "grid",
             "media_columns": "two",
-            "image_gap": 4,
+            "image_gap": 8,
             "large_first_image": false,
-            "slideshow_controls_style": "counter",
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
-            "thumbnail_radius": 0,
-            "aspect_ratio": "adapt",
-            "constrain_to_viewport": true,
-            "media_fit": "contain",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 56,
+            "aspect_ratio": "1/1.25",
+            "constrain_to_viewport": false,
+            "media_fit": "cover",
             "media_radius": 0,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
-            "hide_variants": true,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "hide_variants": false
+          }
         },
         "product-details": {
           "type": "_product-details",
           "static": true,
           "settings": {
             "width": "fill",
-            "custom_width": 100,
             "width_mobile": "fill",
-            "custom_width_mobile": 100,
             "height": "fit",
             "details_position": "flex-start",
-            "gap": 28,
-            "sticky_details_desktop": true,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 24,
-            "padding-block-end": 24,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "gap": 24,
+            "sticky_details_desktop": true
           },
           "blocks": {
-            "group_icgrde": {
+            "header": {
               "type": "group",
-              "name": "t:names.header",
               "settings": {
                 "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
+                "gap": 10,
                 "width": "fill",
-                "custom_width": 100,
                 "width_mobile": "fill",
-                "custom_width_mobile": 100,
                 "height": "fit",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-block-start": 12
               },
               "blocks": {
-                "text_xrnftG": {
+                "vendor": {
                   "type": "text",
-                  "name": "t:names.product_title",
                   "settings": {
-                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "text": "<p>{{ closest.product.vendor }}</p>",
                     "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "type_preset": "h6"
                   },
                   "blocks": {}
                 },
-                "price_tVjtKg": {
+                "title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "100%",
+                    "type_preset": "h3",
+                    "wrap": "balance"
+                  },
+                  "blocks": {}
+                },
+                "price": {
                   "type": "price",
                   "settings": {
                     "show_sale_price_first": true,
-                    "show_installments": false,
-                    "show_tax_info": false,
-                    "type_preset": "paragraph",
-                    "width": "100%",
-                    "alignment": "left",
+                    "show_installments": true,
+                    "show_tax_info": true,
+                    "type_preset": "custom",
                     "font": "var(--font-body--family)",
-                    "font_size": "1rem",
+                    "font_size": "1.25rem",
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
-                    "text_color": "",
-                    "padding-block-start": 4,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "width": "100%"
                   },
                   "blocks": {}
                 }
               },
               "block_order": [
-                "text_xrnftG",
-                "price_tVjtKg"
+                "vendor",
+                "title",
+                "price"
               ]
             },
-            "divider_VJhene": {
-              "type": "_divider",
-              "name": "t:names.divider",
+            "chips": {
+              "type": "sss-feature-chips",
               "settings": {
-                "thickness": 1,
-                "corner_radius": "square",
-                "divider_color": "{{ settings.color_palette.color2 }}",
-                "width_percent": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0
+                "limit": 5
               },
               "blocks": {}
             },
-            "variant_picker_R3rGDr": {
+            "divider": {
+              "type": "_divider",
+              "settings": {
+                "thickness": 1,
+                "divider_color": "{{ settings.color_palette.color2 }}",
+                "width_percent": 100
+              },
+              "blocks": {}
+            },
+            "variants": {
               "type": "variant-picker",
               "settings": {
                 "variant_style": "buttons",
                 "show_swatches": false,
-                "option_label_text_color": "",
                 "variant_style_class": "default",
-                "custom_variant_background": "{{ settings.color_palette.background }}",
-                "custom_variant_text": "{{ settings.color_palette.foreground }}",
-                "custom_variant_border": "{{ settings.color_palette.foreground }}",
-                "selected_variant_style_class": "default",
-                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
-                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
-                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "selected_variant_style_class": "default"
               },
               "blocks": {}
             },
-            "buy_buttons_eYQEYi": {
+            "inventory": {
+              "type": "product-inventory",
+              "settings": {
+                "inventory_threshold": 5,
+                "show_inventory_quantity": true
+              },
+              "blocks": {}
+            },
+            "buy": {
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
-                "text_color": "",
                 "show_pickup_availability": false,
-                "gift_card_form": true,
-                "recipient_button_style": "default",
-                "recipient_button_background": "{{ settings.color_palette.background }}",
-                "recipient_button_text": "{{ settings.color_palette.foreground }}",
-                "recipient_button_border": "{{ settings.color_palette.foreground }}",
-                "selected_recipient_button_style": "default",
-                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
-                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
-                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
-                "input_style": "default",
-                "input_background_color": "{{ settings.color_palette.background }}",
-                "input_text_color": "{{ settings.color_palette.foreground }}",
-                "input_border_color": "{{ settings.color_palette.foreground }}",
-                "border_width": 1,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "gift_card_form": true
               },
               "blocks": {
                 "quantity": {
                   "type": "quantity",
                   "static": true,
                   "settings": {
-                    "input_style": "default",
-                    "input_background_color": "{{ settings.color_palette.background }}",
-                    "input_text_color": "{{ settings.color_palette.foreground }}",
-                    "input_border_color": "{{ settings.color_palette.foreground }}",
-                    "border_width": 1,
-                    "border_radius": 0
-                  },
-                  "blocks": {}
+                    "input_style": "default"
+                  }
                 },
                 "add-to-cart": {
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button",
-                    "custom_button_background": "{{ settings.color_palette.foreground }}",
-                    "custom_button_text": "{{ settings.color_palette.background }}",
-                    "custom_button_border": "{{ settings.color_palette.background }}"
-                  },
-                  "blocks": {}
+                    "style_class": "button"
+                  }
                 },
                 "accelerated-checkout": {
                   "type": "accelerated-checkout",
                   "static": true,
-                  "settings": {},
-                  "blocks": {}
+                  "settings": {}
                 }
               },
               "block_order": []
             },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "t:names.product_description",
+            "pair": {
+              "type": "sss-pair-with",
               "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "heading": "Goes well with",
+                "product": "sand-sea-surf-beanie",
+                "alt_product": "st-ives-fleece"
               },
               "blocks": {}
+            },
+            "trust": {
+              "type": "sss-buy-trust",
+              "settings": {
+                "icon_1": "pin",
+                "title_1": "Designed in St Ives",
+                "text_1": "Own label, Cornish shop",
+                "icon_2": "lock",
+                "title_2": "Secure checkout",
+                "text_2": "Trusted payment providers",
+                "icon_3": "shirt",
+                "title_3": "Relaxed fit",
+                "text_3": "Roomy, easy-to-wear cuts",
+                "icon_4": "chat",
+                "title_4": "Friendly help",
+                "text_4": "Real people, quick replies",
+                "help_text": "Not sure about sizing?",
+                "help_link_label": "Message us",
+                "help_link": "shopify://pages/contact"
+              },
+              "blocks": {}
+            },
+            "info": {
+              "type": "accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "divider_color": "{{ settings.color_palette.color2 }}",
+                "type_preset": "h6"
+              },
+              "blocks": {
+                "details": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Description",
+                    "open_by_default": true,
+                    "icon": "none"
+                  },
+                  "blocks": {
+                    "body": {
+                      "type": "product-description",
+                      "settings": {
+                        "text": "{{ closest.product.description }}",
+                        "width": "100%",
+                        "type_preset": "rte"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "body"
+                  ]
+                },
+                "size": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Size & fit",
+                    "open_by_default": false,
+                    "icon": "ruler"
+                  },
+                  "blocks": {
+                    "body": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Clothing comes in sizes XS to XXL (see the size options above for this item) with a relaxed, roomy fit. Footwear is in UK sizes. Between sizes or unsure? <a href=\"/pages/contact\">Message us</a> and we will help you choose.</p>",
+                        "width": "100%",
+                        "type_preset": "rte"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "body"
+                  ]
+                },
+                "delivery": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Delivery & returns",
+                    "open_by_default": false,
+                    "icon": "truck"
+                  },
+                  "blocks": {
+                    "body": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Delivery options, costs and estimated times are shown at checkout before you pay. For returns and exchanges, please see our <a href=\"/policies/refund-policy\">returns policy</a>.</p>",
+                        "width": "100%",
+                        "type_preset": "rte"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "body"
+                  ]
+                },
+                "care": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Care",
+                    "open_by_default": false,
+                    "icon": "none"
+                  },
+                  "blocks": {
+                    "body": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Follow the care label inside each item. Washing inside out at a low temperature helps keep prints looking their best.</p>",
+                        "width": "100%",
+                        "type_preset": "rte"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "body"
+                  ]
+                }
+              },
+              "block_order": [
+                "details",
+                "size",
+                "delivery",
+                "care"
+              ]
             }
           },
           "block_order": [
-            "group_icgrde",
-            "divider_VJhene",
-            "variant_picker_R3rGDr",
-            "buy_buttons_eYQEYi",
-            "text_aEtTtq"
+            "header",
+            "chips",
+            "divider",
+            "variants",
+            "inventory",
+            "buy",
+            "pair",
+            "trust",
+            "info"
           ]
         }
       },
-      "block_order": [
-        "disclosures_g9mWze"
-      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
         "equal_columns": false,
-        "limit_details_width": false,
+        "limit_details_width": true,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
+        "padding-block-start": 24,
+        "padding-block-end": 64
+      },
+      "block_order": []
     },
-    "product_recommendations_qggXJq": {
-      "type": "product-recommendations",
+    "strip": {
+      "type": "sss-trust-bar",
       "blocks": {
-        "text_cbcgyb": {
-          "type": "text",
-          "name": "t:names.header",
+        "item_0": {
+          "type": "item",
           "settings": {
-            "text": "<h3>You may also like </h3>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h4",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "text": "Own-label clothing from our Cornish shop",
+            "link": ""
           },
           "blocks": {}
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "item_1": {
+          "type": "item",
           "settings": {
-            "product_card_gap": 8,
-            "background_color": "",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 8,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "icon": "shirt",
+            "title": "Sizes XS to XXL",
+            "text": "Relaxed, roomy fits for every body",
+            "link": ""
           },
-          "blocks": {
-            "product_card_gallery_DNizbJ": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_M7MJkb": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_gLWgA6": {
-              "type": "price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "text_color": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
+          "blocks": {}
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Pay safely with trusted providers",
+            "link": ""
           },
-          "block_order": [
-            "product_card_gallery_DNizbJ",
-            "product_title_M7MJkb",
-            "price_gLWgA6"
-          ]
+          "blocks": {}
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Real people, real help",
+            "text": "Sizing questions? Message us",
+            "link": "shopify://pages/contact"
+          },
+          "blocks": {}
         }
       },
-      "block_order": [
-        "text_cbcgyb"
-      ],
-      "name": "t:names.product_recommendations",
       "settings": {
-        "product": "{{ closest.product }}",
-        "recommendation_type": "related",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 4,
-        "mobile_columns": "2",
-        "columns_gap": 12,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
+        "heading": "",
+        "bordered": false,
+        "scheme": "navy",
+        "padding_top": 24,
+        "padding_bottom": 24
+      },
+      "block_order": [
+        "item_0",
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "features": {
+      "type": "sss-key-features",
+      "blocks": {
+        "feature_0": {
+          "type": "feature",
+          "settings": {
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "summary": "Own-label prints from our Cornish shop",
+            "detail": "<p>Our designs are inspired by the harbour, the lighthouse and the waves we see every day in St Ives.</p>"
+          },
+          "blocks": {}
+        },
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "shirt",
+            "title": "Relaxed, easy fit",
+            "summary": "Roomy cuts made for layering",
+            "detail": "<p>Clothing comes in sizes XS to XXL (see the size options above). Between sizes? Message us and we will help you choose.</p>"
+          },
+          "blocks": {}
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "wave",
+            "title": "Made for the coast",
+            "summary": "Cosy layers for breezy days",
+            "detail": "<p>Throw it on over a tee for a beach walk, or under a fleece when the evening breeze picks up.</p>"
+          },
+          "blocks": {}
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "heart",
+            "title": "Easy care",
+            "summary": "Keep it looking its best",
+            "detail": "<p>Follow the care label inside. Washing inside out at a low temperature helps keep prints looking their best.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Why you'll love it",
+        "heading": "Made for life by the sea",
+        "text": "Every Sand Sea & Surf piece starts in our shop in St Ives, made for windy harbour walks and cool evenings on the beach.",
+        "image_position": "left",
+        "scheme": "white",
+        "padding_top": 88,
+        "padding_bottom": 88
+      },
+      "block_order": [
+        "feature_0",
+        "feature_1",
+        "feature_2",
+        "feature_3"
+      ]
+    },
+    "layers": {
+      "type": "sss-layer-steps",
+      "blocks": {
+        "step_0": {
+          "type": "step",
+          "settings": {
+            "label": "Base layer",
+            "product": "sand-sea-surf-crew-neck-sweatshirt"
+          },
+          "blocks": {}
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Mid layer",
+            "product": "st-ives-hoodie"
+          },
+          "blocks": {}
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Outer layer",
+            "product": "st-ives-fleece"
+          },
+          "blocks": {}
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Finish",
+            "product": "sand-sea-surf-beanie"
+          },
+          "blocks": {}
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "On the sand",
+            "product": "ella-woven-sliders"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Style it",
+        "heading": "Build your coastal layers",
+        "text": "Complete the look, from base layer to sliders.",
+        "scheme": "cream",
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "block_order": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "badges": {
+      "type": "sss-badges-band",
+      "blocks": {
+        "badge_0": {
+          "type": "badge",
+          "settings": {
+            "icon": "heart",
+            "title": "Independent shop",
+            "text": "Based in St Ives, Cornwall"
+          },
+          "blocks": {}
+        },
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "text": "Own-label prints"
+          },
+          "blocks": {}
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "wave",
+            "title": "Made for the coast",
+            "text": "Cosy, easy layers"
+          },
+          "blocks": {}
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Trusted payments"
+          },
+          "blocks": {}
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "chat",
+            "title": "Real people",
+            "text": "Help with sizing"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "scheme": "navy",
+        "padding_top": 64,
+        "padding_bottom": 64
+      },
+      "block_order": [
+        "badge_0",
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ]
+    },
+    "more": {
+      "type": "sss-collection-tabs",
+      "blocks": {
+        "tab_0": {
+          "type": "tab",
+          "settings": {
+            "collection": "clothing",
+            "label": "Clothing",
+            "show_link": true,
+            "link_label": "Shop all clothing"
+          },
+          "blocks": {}
+        },
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "collection": "footwear",
+            "label": "Footwear",
+            "show_link": true,
+            "link_label": "Shop all footwear"
+          },
+          "blocks": {}
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "collection": "hats-accessories",
+            "label": "Accessories",
+            "show_link": true,
+            "link_label": "Shop all accessories"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "You may also like",
+        "heading": "Pair it with",
+        "products_to_show": 8,
+        "scheme": "white",
+        "padding_top": 88,
+        "padding_bottom": 72
+      },
+      "block_order": [
+        "tab_0",
+        "tab_1",
+        "tab_2"
+      ]
+    },
+    "finder": {
+      "type": "sss-product-finder",
+      "blocks": {
+        "cat_0": {
+          "type": "category",
+          "settings": {
+            "collection": "hoodies",
+            "label": "hoodies"
+          },
+          "blocks": {}
+        },
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "collection": "sweatshirts-quarter-zips",
+            "label": "sweatshirts"
+          },
+          "blocks": {}
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "collection": "fleeces",
+            "label": "fleeces"
+          },
+          "blocks": {}
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "collection": "footwear",
+            "label": "footwear"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Still not sure?",
+        "heading": "Find your perfect layer",
+        "sizes": "XS, S, M, L, XL, XXL, UK 3, UK 4, UK 5, UK 6, UK 7, UK 8",
+        "button": "Show me",
+        "help": "Still stuck?",
+        "help_link_label": "Ask us about sizing",
+        "help_link": "shopify://pages/contact",
+        "image": "shopify://shop_images/st-ives-fleece-cream-2.jpg",
+        "scheme": "cream",
+        "padding_top": 24,
+        "padding_bottom": 24
+      },
+      "block_order": [
+        "cat_0",
+        "cat_1",
+        "cat_2",
+        "cat_3"
+      ]
+    },
+    "recent": {
+      "type": "sss-recently-viewed",
+      "settings": {
+        "eyebrow": "Still thinking?",
+        "heading": "Recently viewed",
+        "limit": 4,
+        "scheme": "cream",
+        "padding_top": 72,
+        "padding_bottom": 24
+      },
+      "blocks": {}
+    },
+    "faq": {
+      "type": "sss-faq",
+      "blocks": {
+        "q_0": {
+          "type": "question",
+          "settings": {
+            "question": "How do your sizes fit?",
+            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK sizes. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
+          },
+          "blocks": {}
+        },
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery and how long does it take?",
+            "answer": "<p>Delivery options, costs and estimated times are shown at checkout before you pay.</p>"
+          },
+          "blocks": {}
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange something?",
+            "answer": "<p>Our <a href=\"/policies/refund-policy\">returns policy</a> explains how returns and exchanges work.</p>"
+          },
+          "blocks": {}
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you have a shop in St Ives?",
+            "answer": "<p>Yes. Sand Sea &amp; Surf is an independent shop in St Ives, Cornwall, selling clothing, footwear, beachwear and fancy dress.</p>"
+          },
+          "blocks": {}
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my hoodie or fleece?",
+            "answer": "<p>Follow the care label inside each garment. Washing inside out at a low temperature helps keep prints looking their best.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "anchor": "",
+        "eyebrow": "Help",
+        "heading": "Good to know",
+        "text": "",
+        "contact_label": "Contact us",
+        "contact_link": "shopify://pages/contact",
+        "open_first": false,
+        "scheme": "cream",
+        "padding_top": 72,
+        "padding_bottom": 96
+      },
+      "block_order": [
+        "q_0",
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4"
+      ]
     }
   },
   "order": [
     "main",
-    "product_recommendations_qggXJq"
+    "strip",
+    "features",
+    "layers",
+    "badges",
+    "more",
+    "finder",
+    "recent",
+    "faq"
   ]
 }

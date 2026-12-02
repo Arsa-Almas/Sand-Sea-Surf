@@ -1,0 +1,111 @@
+{% doc %}
+  Reassurance row under the cart drawer's checkout button: secure-checkout line, a sizing-help link and
+  the shop's enabled payment icons. Also carries the Sand Sea & Surf refinements of Horizon's cart drawer
+  (line items, header, summary), since it is rendered once per drawer.
+
+  @example
+  {% render 'sss-cart-trust' %}
+{% enddoc %}
+
+<div class="sss-cart-trust">
+  <p class="sss-cart-trust__line">
+    {% render 'sss-icon', name: 'lock', size: 16 %}
+    {{ 'sss.cart.secure_checkout' | t }}
+  </p>
+  {%- if shop.enabled_payment_types.size > 0 -%}
+    <ul class="sss-cart-trust__payments" role="list" aria-label="{{ 'sss.footer.payment_methods' | t }}">
+      {%- for type in shop.enabled_payment_types limit: 8 -%}
+        <li>{{ type | payment_type_svg_tag: class: 'sss-cart-trust__payment' }}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .sss-cart-trust {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .sss-cart-trust__line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 0.8125rem;
+    opacity: 0.8;
+  }
+
+  .sss-cart-trust__payments { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .sss-cart-trust__payment { display: block; width: 34px; height: 22px; }
+
+  /* ---------- Cart drawer refinements (Horizon markup) ---------- */
+  #cart-drawer .theme-drawer__dialog { background: var(--sss-cream); }
+
+  #cart-drawer .theme-drawer__header {
+    border-bottom: 1px solid rgb(15 42 58 / 0.1);
+  }
+
+  #cart-drawer .theme-drawer__title {
+    font-family: var(--font-heading--family);
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  #cart-drawer .theme-drawer__badge {
+    background: var(--sss-navy);
+    color: var(--sss-cream);
+  }
+
+  #cart-drawer .cart-drawer__content,
+  #cart-drawer .cart-drawer__summary { background-color: var(--sss-cream); }
+
+  #cart-drawer .cart-drawer__items { padding-top: 20px; }
+
+  #cart-drawer .cart-items__media,
+  #cart-drawer .cart-items__media img {
+    border-radius: var(--sss-radius-sm);
+    overflow: hidden;
+    background: var(--sss-sand);
+  }
+
+  #cart-drawer .cart-items__title { font-weight: 600; }
+
+  #cart-drawer .cart-items__table-row {
+    border-bottom-color: rgb(15 42 58 / 0.1);
+  }
+
+  #cart-drawer .quantity-selector {
+    border-radius: var(--sss-pill);
+    border-color: rgb(15 42 58 / 0.2);
+  }
+
+  #cart-drawer .cart-drawer__summary {
+    gap: 16px;
+    border-top: 1px solid rgb(15 42 58 / 0.1);
+    background: var(--sss-white);
+    mask-image: none;
+    box-shadow: 0 -12px 24px rgb(15 42 58 / 0.05);
+  }
+
+  #cart-drawer .cart-drawer__summary .cart__summary-totals:not(:has(.cart__subtotal-container:empty)) {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+
+  #cart-drawer .cart-totals__total-label,
+  #cart-drawer .cart-totals__total-value {
+    font-family: var(--font-heading--family);
+    font-size: 1.25rem;
+  }
+
+  #cart-drawer .cart__checkout-button,
+  #cart-drawer [name='checkout'] {
+    min-height: 54px;
+    border-radius: var(--sss-pill);
+    letter-spacing: 0.1em;
+  }
+{% endstylesheet %}

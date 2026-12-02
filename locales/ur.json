@@ -379,5 +379,72 @@
       "default_title": "ڈیفالٹ عنوان",
       "sticky_add_to_cart": "کوئیک ایڈ ٹو کارٹ بار"
     }
+  },
+  "sss": {
+    "finder": {
+      "shopping_for": "I am shopping for",
+      "in_size": "in size",
+      "category": "Category",
+      "size": "Size",
+      "any_size": "any size"
+    },
+    "quick_add": {
+      "add": "Add",
+      "add_named": "Add {{ title }} to cart",
+      "added": "Added to cart",
+      "error": "Sorry, that could not be added. Please try again.",
+      "choose": "Choose your options",
+      "close": "Close"
+    },
+    "card": {
+      "sold_out": "Sold out",
+      "sale": "Sale",
+      "view": "View",
+      "choose_options": "Choose options",
+      "from": "From {{ price }}",
+      "regular_price": "Regular price",
+      "colours": {
+        "one": "{{ count }} colour",
+        "other": "{{ count }} colours"
+      }
+    },
+    "carousel": {
+      "shop_all": "Shop all",
+      "count": {"one":"{{ count }} style","other":"{{ count }} styles"},
+      "previous": "Previous",
+      "next": "Next",
+      "products": "Products"
+    },
+    "faq": {
+      "contact_prompt": "Still have a question?"
+    },
+    "look": {
+      "hotspot": "View {{ title }}"
+    },
+    "testimonials": {
+      "rating": "Rated {{ rating }} out of 5"
+    },
+    "cart": {
+      "secure_checkout": "Secure checkout with trusted payment providers",
+      "empty_text": "Cosy hoodies, harbour fleeces and beach-ready footwear are waiting. Start with a category:",
+      "popular_heading": "Popular right now",
+      "free_delivery_remaining": "You are {{ amount }} away from free delivery",
+      "free_delivery_unlocked": "You have unlocked free delivery",
+      "free_delivery_progress": "Free delivery progress",
+      "upsell_heading": "Complete your coastal look"
+    },
+    "footer": {
+      "no_spam": "No spam, just the good stuff. Unsubscribe any time.",
+      "newsletter_label": "Email address",
+      "subscribe": "Subscribe",
+      "subscribed": "Thanks for signing up.",
+      "follow_us": "Follow us",
+      "payment_methods": "Payment methods",
+      "back_to_top": "Back to top"
+    },
+    "collection": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home"
+    }
   }
 }

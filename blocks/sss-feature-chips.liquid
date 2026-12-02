@@ -1,0 +1,62 @@
+{% doc %}
+  Tick "chips" under the product title (e.g. "✓ Kangaroo front pocket"). Uses the product's
+  `custom.benefits` metafield (list of single-line text) when it has values, otherwise the bullet points
+  (<li>) of the product description. Renders nothing when neither exists.
+{% enddoc %}
+
+{%- liquid
+  assign product = closest.product
+  assign chips = product.metafields.custom.benefits.value
+  if chips == blank
+    assign chips = ''
+    if product.description contains '<li'
+      assign parts = product.description | split: '<li'
+      for part in parts offset: 1
+        assign text = part | split: '</li>' | first | prepend: '<x' | strip_html | strip
+        if text != blank
+          assign chips = chips | append: text | append: '§'
+        endif
+      endfor
+      assign chips = chips | split: '§'
+    endif
+  endif
+-%}
+
+{%- if chips != blank and chips.size > 0 -%}
+  <ul class="sss-chips" role="list" {{ block.shopify_attributes }}>
+    {%- for chip in chips limit: block.settings.limit -%}
+      <li class="sss-chips__item">{% render 'sss-icon', name: 'check', size: 13 %}{{ chip | escape }}</li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .sss-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .sss-chips__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid rgb(15 42 58 / 0.16);
+    border-radius: var(--sss-pill);
+    background: var(--sss-white, #fff);
+    font-family: var(--font-subheading--family);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sss-chips__item .sss-icon { color: var(--sss-sea); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS feature chips",
+  "tag": null,
+  "settings": [
+    { "type": "range", "id": "limit", "label": "Maximum chips", "min": 2, "max": 8, "step": 1, "default": 5 },
+    { "type": "paragraph", "content": "Reads the product metafield custom.benefits (list of text). Falls back to the bullet points in the description." }
+  ],
+  "presets": [{ "name": "SSS feature chips" }]
+}
+{% endschema %}

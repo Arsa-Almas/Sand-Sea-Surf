@@ -1,0 +1,131 @@
+{% comment %}
+  Section contract.
+  "Build your coastal layers": numbered steps, each a product with a step label (Base layer, Mid layer...),
+  shown as compact cards with image, title, price and a quick "Add" button, on a tinted panel with an intro.
+  @example
+  <!-- Product page and homepage: crew neck -> hoodie -> fleece -> beanie -> sliders -->
+{% endcomment %}
+
+<div
+  class="sss-section sss-scheme--{{ section.settings.scheme }}"
+  style="--sss-pad-top: {{ section.settings.padding_top }}px; --sss-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="sss-container">
+    <div class="sss-steps">
+      <div class="sss-steps__intro">
+        {%- if section.settings.eyebrow != blank -%}<p class="sss-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="sss-heading sss-heading--sm">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}<p class="sss-lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+      <ol class="sss-steps__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          <li class="sss-steps__item" {{ block.shopify_attributes }}>
+            <p class="sss-steps__label"><span>{{ forloop.index }}</span>{{ block.settings.label | escape }}</p>
+            {%- if p != blank -%}
+              {% render 'sss-product-card', product: p, ratio: '1 / 1', sizes: '(min-width: 990px) 180px, 45vw' %}
+            {%- else -%}
+              <div class="sss-card__media" style="--sss-ratio: 1 / 1;">{{ 'product-apparel-1' | placeholder_svg_tag: 'sss-card__img' }}</div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .sss-steps {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 3fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--sss-radius);
+    background: var(--sss-card);
+  }
+
+  @media (max-width: 989px) { .sss-steps { grid-template-columns: 1fr; } }
+
+  @media (min-width: 990px) { .sss-steps__intro { position: sticky; top: 120px; } }
+
+  .sss-steps__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 989px) {
+    .sss-steps__list { grid-auto-columns: minmax(180px, 42%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+    .sss-steps__list::-webkit-scrollbar { display: none; }
+    .sss-steps__item { scroll-snap-align: start; }
+  }
+
+  .sss-steps__item { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .sss-steps__item .sss-card__type { display: none; }
+  .sss-steps__item .sss-card__title { font-size: 0.875rem; }
+  .sss-steps__item .sss-qa__open { padding: 0 12px; }
+
+  .sss-steps__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-family: var(--font-subheading--family);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sss-steps__label span {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--sss-fg);
+    color: var(--sss-bg);
+    letter-spacing: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS build your layers",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Style it" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your coastal layers" },
+    { "type": "text", "id": "text", "label": "Intro" },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "cream",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "white", "label": "White" },
+        { "value": "sand", "label": "Sand" },
+        { "value": "navy", "label": "Navy" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Step label", "default": "Base layer" },
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "SSS build your layers", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

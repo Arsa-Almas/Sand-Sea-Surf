@@ -36,6 +36,7 @@
 
       <div class="cart-drawer__items">
         {% render 'cart-products', force_empty: true, context: 'drawer' %}
+        {% render 'sss-cart-empty' %}
       </div>
     </div>
   {% endcapture %}
@@ -110,12 +111,15 @@
                 class="cart-drawer__content"
                 aria-label="{{ 'accessibility.cart' | t }}"
               >
+                {% render 'sss-cart-free-delivery' %}
                 <scroll-hint class="cart-drawer__items">
                   {% render 'cart-products', context: 'drawer' %}
+                  {% render 'sss-cart-upsell' %}
                 </scroll-hint>
 
                 <div class="cart-drawer__summary">
                   {% render 'cart-summary', section_id: 'cart-drawer-section' %}
+                  {% render 'sss-cart-trust' %}
                 </div>
               </scroll-hint>
             {%- endif -%}

@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "main-404",
@@ -33,7 +34,8 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "blocks": {}
+          "blocks": {},
+          "block_order": []
         },
         "text_Ua9XAW": {
           "type": "text",
@@ -57,7 +59,8 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "blocks": {}
+          "blocks": {},
+          "block_order": []
         },
         "button_PAQMwR": {
           "type": "button",
@@ -72,7 +75,8 @@
             "width_mobile": "fit-content",
             "custom_width_mobile": 100
           },
-          "blocks": {}
+          "blocks": {},
+          "block_order": []
         }
       },
       "block_order": [
@@ -92,179 +96,141 @@
         "padding-block-end": 100
       }
     },
-    "product_list_iA96Tq": {
+    "product_list": {
       "type": "product-list",
       "blocks": {
         "static-header": {
           "type": "_product-list-content",
           "static": true,
           "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
             "gap": 12,
             "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "height": "fit"
           },
           "blocks": {
-            "text_WJEa9Q": {
-              "type": "text",
-              "name": "t:names.text",
+            "titles": {
+              "type": "group",
               "settings": {
-                "text": "<p>Discover something new</p>",
+                "content_direction": "column",
+                "gap": 8,
                 "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "width_mobile": "fill",
+                "height": "fit"
+              },
+              "blocks": {
+                "heading": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Popular right now</h2>",
+                    "type_preset": "h2",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                },
+                "sub": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>This page has drifted out to sea. Try one of these instead.</p>",
+                    "type_preset": "paragraph",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "heading",
+                "sub"
+              ]
+            },
+            "link": {
+              "type": "_product-list-button",
+              "settings": {
+                "label": "Shop all clothing",
+                "style_class": "button-unstyled",
+                "width": "fit-content"
               },
               "blocks": {}
             }
           },
           "block_order": [
-            "text_WJEa9Q"
+            "titles",
+            "link"
           ]
         },
         "static-product-card": {
           "type": "_product-card",
-          "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "product_card_gap": 6
           },
           "blocks": {
-            "product_card_gallery_wxYqE3": {
+            "gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "image_ratio": "portrait"
               },
               "blocks": {}
             },
-            "product_title_83YMDL": {
+            "title": {
               "type": "product-title",
-              "name": "t:names.product_title",
               "settings": {
+                "type_preset": "paragraph",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-block-start": 6
               },
               "blocks": {}
             },
-            "price_A6DYPt": {
+            "price": {
               "type": "price",
-              "name": "t:names.product_price",
               "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "paragraph",
+                "text_color": "{{ settings.color_palette.color1 }}",
+                "width": "100%"
+              },
+              "blocks": {}
+            },
+            "swatches": {
+              "type": "custom-liquid",
+              "settings": {
+                "custom_liquid": "{% render 'sss-swatches', product: closest.product %}"
               },
               "blocks": {}
             }
           },
           "block_order": [
-            "product_card_gallery_wxYqE3",
-            "product_title_83YMDL",
-            "price_A6DYPt"
+            "gallery",
+            "title",
+            "price",
+            "swatches"
           ]
         }
       },
-      "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
+        "collection": "clothing",
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
+        "max_products": 8,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
         "columns_gap": 12,
         "rows_gap": 24,
         "icons_style": "arrow",
-        "icons_shape": "none",
         "section_width": "page-width",
-        "horizontal_alignment": "center",
-        "gap": 36,
-        "background_color": "{{ settings.color_palette.background }}",
+        "gap": 24,
         "padding-block-start": 48,
-        "padding-block-end": 48
-      }
+        "padding-block-end": 80
+      },
+      "block_order": []
     }
   },
   "order": [
     "main",
-    "product_list_iA96Tq"
+    "product_list"
   ]
 }

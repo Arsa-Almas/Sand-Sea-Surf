@@ -1,0 +1,190 @@
+{% comment %}
+  Section contract.
+  Collection page hero: rounded image banner (collection image, or a fallback image setting) with an
+  overlay, breadcrumb, title, description and optional "pill" links to related collections.
+  Pills come from a menu whose top-level item matches the current collection (e.g. Clothing > Hoodies...),
+  falling back to that menu's top level.
+  @example
+  <!-- Collection template, above the product grid -->
+{% endcomment %}
+
+{%- liquid
+  assign hero_image = collection.image | default: section.settings.fallback_image
+  assign pill_links = nil
+  if section.settings.menu != blank
+    for link in section.settings.menu.links
+      if link.url == collection.url and link.links.size > 0
+        assign pill_links = link.links
+      endif
+    endfor
+    if pill_links == nil
+      for link in section.settings.menu.links
+        for child in link.links
+          if child.url == collection.url
+            assign pill_links = link.links
+          endif
+        endfor
+      endfor
+    endif
+  endif
+-%}
+
+<div class="sss-section sss-scheme--cream" style="--sss-pad-top: {{ section.settings.padding_top }}px; --sss-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="sss-container">
+    <div class="sss-chero{% if hero_image == blank %} sss-chero--plain{% endif %}{% if section.settings.layout == 'split' and hero_image != blank %} sss-chero--split{% endif %}">
+      {%- if hero_image != blank -%}
+        <div class="sss-chero__bg">
+          {{
+            hero_image
+            | image_url: width: 2400
+            | image_tag:
+              widths: '750, 1100, 1500, 1900, 2400',
+              sizes: '(min-width: 1400px) 1360px, 100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: ''
+          }}
+        </div>
+      {%- endif -%}
+
+      <div class="sss-chero__content">
+        <nav class="sss-chero__crumbs" aria-label="{{ 'sss.collection.breadcrumb' | t }}">
+          <ol role="list">
+            <li><a href="{{ routes.root_url }}">{{ 'sss.collection.home' | t }}</a></li>
+            <li aria-current="page">{{ collection.title | escape }}</li>
+          </ol>
+        </nav>
+        <h1 class="sss-heading sss-chero__title">{{ collection.title | escape }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="sss-chero__desc">{{ collection.description }}</div>
+        {%- endif -%}
+        {%- assign badges = section.settings.badges | split: ',' -%}
+        {%- if section.settings.badges != blank -%}
+          <ul class="sss-chero__badges" role="list">
+            {%- for badge in badges -%}
+              <li>{% render 'sss-icon', name: 'check', size: 14 %}{{ badge | strip | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if collection.products_count > 0 -%}
+          <p class="sss-chero__count">{{ 'sss.carousel.count' | t: count: collection.products_count }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if pill_links and pill_links.size > 0 -%}
+      <ul class="sss-chero__pills" role="list">
+        {%- for link in pill_links -%}
+          <li>
+            <a class="sss-chero__pill" href="{{ link.url }}" {% if link.url == collection.url %}aria-current="page"{% endif %}>
+              {{- link.title | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .sss-chero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(260px, 30vw, 380px);
+    overflow: hidden;
+    border-radius: calc(var(--sss-radius) + 4px);
+    color: #fff;
+  }
+
+  .sss-chero--plain { min-height: 0; color: var(--sss-fg); background: var(--sss-sand); }
+
+  .sss-chero__bg { position: absolute; inset: 0; z-index: -2; }
+  .sss-chero__bg img { width: 100%; height: 100%; object-fit: cover; }
+
+  .sss-chero:not(.sss-chero--plain)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(15 42 58 / 0.78) 0%, rgb(15 42 58 / 0.35) 55%, rgb(15 42 58 / 0.05) 100%);
+  }
+
+  .sss-chero__content { padding: clamp(28px, 4vw, 56px); max-width: 680px; }
+
+  .sss-chero__crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 0.8125rem; opacity: 0.85; }
+  .sss-chero__crumbs li + li::before { content: '/'; margin-right: 8px; opacity: 0.6; }
+  .sss-chero__crumbs a { color: inherit; }
+
+  .sss-chero__title { font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem); }
+  .sss-chero__desc { margin-top: 12px; line-height: 1.6; opacity: 0.9; }
+  .sss-chero__desc p { margin: 0; }
+
+  .sss-chero__badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .sss-chero__badges li {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: var(--sss-pill);
+    background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.35);
+    font-family: var(--font-subheading--family); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .sss-chero__count { margin: 14px 0 0; font-size: 0.8125rem; opacity: 0.8; }
+
+  /* Split layout: text panel on the left, photo on the right (Trilipiderm style) */
+  .sss-chero--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    min-height: clamp(300px, 30vw, 420px);
+    background: var(--sss-sand);
+    color: var(--sss-fg);
+  }
+  .sss-chero--split::before { display: none; }
+  .sss-chero--split .sss-chero__bg { position: relative; inset: auto; z-index: 0; order: 2; min-height: 240px; }
+  .sss-chero--split .sss-chero__bg img { position: absolute; inset: 0; }
+  .sss-chero--split .sss-chero__content { align-self: center; }
+  .sss-chero--split .sss-chero__badges li { background: var(--sss-white); border-color: rgb(15 42 58 / 0.14); }
+  .sss-chero--split .sss-chero__badges .sss-icon { color: var(--sss-sea); }
+  @media (max-width: 749px) {
+    .sss-chero--split { grid-template-columns: 1fr; }
+    .sss-chero--split .sss-chero__bg { order: -1; aspect-ratio: 16 / 9; min-height: 0; }
+  }
+
+  .sss-chero__pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+
+  .sss-chero__pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--sss-line);
+    border-radius: var(--sss-pill);
+    color: var(--sss-fg);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .sss-chero__pill:hover { border-color: var(--sss-fg); }
+  .sss-chero__pill[aria-current='page'] { background: var(--sss-fg); color: var(--sss-bg); border-color: var(--sss-fg); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS collection hero",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "image_picker", "id": "fallback_image", "label": "Image when the collection has none" },
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "banner",
+      "options": [{ "value": "banner", "label": "Text on image" }, { "value": "split", "label": "Text beside image" }]
+    },
+    { "type": "text", "id": "badges", "label": "Badges (comma separated)", "default": "Designed in St Ives, Sizes XS to XXL, Secure checkout" },
+    { "type": "link_list", "id": "menu", "label": "Menu for related collection pills", "default": "main-menu" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 8 }
+  ],
+  "presets": [{ "name": "SSS collection hero" }]
+}
+{% endschema %}

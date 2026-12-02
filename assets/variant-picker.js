@@ -23,6 +23,14 @@ export default class VariantPicker extends Component {
   /** @type {AbortController | undefined} */
   #abortController;
 
+  /**
+   * Deferred promise of the product-select event whose section fetch is still in flight. When a newer
+   * selection supersedes it, it resolves through the newer request's promise instead of rejecting, so
+   * listeners of the superseded event receive the final variant and no rejection goes unhandled.
+   * @type {{ promise: Promise<any>, resolve: (value: any) => void, reject: (reason?: any) => void } | undefined}
+   */
+  #pendingDeferred;
+
   /** @type {number[][]} */
   #checkedIndices = [];
 
@@ -66,6 +74,11 @@ export default class VariantPicker extends Component {
 
     if (!selectedOption) return;
 
+    // While an earlier selection's request is in flight, the option inputs still carry variant ids
+    // rendered for the PREVIOUS selection (e.g. "Green / L" after clicking Sand, then L quickly).
+    // Don't announce or put that stale id in the URL; the response's variant is applied when it lands.
+    const variantIdMayBeStale = Boolean(this.#pendingDeferred);
+
     this.updateSelectedOption(event.target);
 
     const isOnProductPage =
@@ -86,15 +99,18 @@ export default class VariantPicker extends Component {
       ? 'featured-product-information'
       : undefined;
 
-    const { optionValueId = '', variantId = '', connectedProductUrl = '' } = selectedOption.dataset;
+    const { optionValueId = '', connectedProductUrl = '' } = selectedOption.dataset;
+    const variantId = variantIdMayBeStale ? '' : selectedOption.dataset.variantId ?? '';
     this.fetchUpdatedSection(this.buildRequestUrl(selectedOption), {
       morphElementSelector,
       detail: { optionValueId, variantId, connectedProductUrl },
+      updateUrlVariant: isOnProductPage && !loadsNewProduct,
     });
 
     const url = new URL(window.location.href);
 
-    if (isOnProductPage) {
+    // The URL's variant is set from the response instead (see fetchUpdatedSection).
+    if (isOnProductPage && !variantIdMayBeStale) {
       if (variantId) {
         url.searchParams.set('variant', variantId);
       } else {
@@ -308,14 +324,22 @@ export default class VariantPicker extends Component {
    * @param {object} [options] - Request options.
    * @param {string} [options.morphElementSelector] - The selector of the element to be morphed. By default, only the variant picker is morphed.
    * @param {{ optionValueId?: string, variantId?: string, connectedProductUrl?: string }} [options.detail] - Synchronous product select event detail.
+   * @param {boolean} [options.updateUrlVariant] - Set the URL's `variant` param from the response's selected variant.
    */
-  fetchUpdatedSection(requestUrl, { morphElementSelector, detail = {} } = {}) {
+  fetchUpdatedSection(requestUrl, { morphElementSelector, detail = {}, updateUrlVariant = false } = {}) {
     const { optionValueId = '', variantId, connectedProductUrl = '' } = detail;
+
+    const deferredEventPromise = ProductSelectEvent.createPromise();
+    // A superseded selection resolves through this newer request instead of rejecting with an AbortError.
+    this.#pendingDeferred?.resolve(deferredEventPromise.promise);
+    this.#pendingDeferred = deferredEventPromise;
+    const settled = () => {
+      if (this.#pendingDeferred === deferredEventPromise) this.#pendingDeferred = undefined;
+    };
+
     // We use this to abort the previous fetch request if it's still pending.
     this.#abortController?.abort();
     this.#abortController = new AbortController();
-
-    const deferredEventPromise = ProductSelectEvent.createPromise();
     const selectedOptions = this.getAllSelectedOptions();
 
     this.dispatchEvent(
@@ -338,6 +362,7 @@ export default class VariantPicker extends Component {
     fetch(requestUrl, { signal: this.#abortController.signal })
       .then((response) => response.text())
       .then((responseText) => {
+        settled();
         this.#pendingRequestUrl = undefined;
         const html = new DOMParser().parseFromString(responseText, 'text/html');
         // Defer is only useful for the initial rendering of the page. Remove it here.
@@ -385,6 +410,15 @@ export default class VariantPicker extends Component {
           const variantData = JSON.parse(textContent);
 
           if (variantData && typeof variantData === 'object') {
+            // The response's variant is authoritative; the option's data-variant-id may have been stale.
+            if (updateUrlVariant && variantData.id) {
+              const url = new URL(window.location.href);
+              if (url.searchParams.get('variant') !== String(variantData.id)) {
+                url.searchParams.set('variant', String(variantData.id));
+                history.replaceState({}, '', url.toString());
+              }
+            }
+
             const productViewAttr = variantPickerJsonScript
               ?.closest('[view-event-payload]')
               ?.getAttribute('view-event-payload')
@@ -419,12 +453,11 @@ export default class VariantPicker extends Component {
         });
       })
       .catch((error) => {
+        // Superseded by a newer selection: its deferred already resolves through the newer request.
+        if (error.name === 'AbortError') return;
+        settled();
         deferredEventPromise.reject(error);
-        if (error.name === 'AbortError') {
-          console.warn('Fetch aborted by user');
-        } else {
-          console.error(error);
-        }
+        console.error(error);
       });
   }
 

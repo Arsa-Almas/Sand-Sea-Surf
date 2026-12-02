@@ -1,0 +1,50 @@
+{% doc %}
+  "Complete your coastal look" tiles for the cart drawer: up to 3 available products from the upsell
+  collection setting that aren't already in the cart, each linking to its product page. Hidden when no
+  collection is set or every candidate is already in the cart.
+
+  @example
+  {% render 'sss-cart-upsell' %}
+{% enddoc %}
+
+{%- liquid
+  assign upsell = settings.sss_cart_upsell_collection
+  assign in_cart = cart.items | map: 'product_id'
+  assign shown = 0
+-%}
+
+{%- if upsell != blank and cart.item_count > 0 -%}
+  {%- capture items -%}
+    {%- for product in upsell.products -%}
+      {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+      {%- if in_cart contains product.id or product.available == false -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {% render 'sss-cart-mini-card', product: product %}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if shown > 0 -%}
+    <div class="sss-upsell">
+      <h3 class="sss-upsell__heading">{{ 'sss.cart.upsell_heading' | t }}</h3>
+      <ul class="sss-upsell__grid" role="list">{{ items }}</ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .sss-upsell {
+    margin-top: 8px;
+    padding: 20px 0 24px;
+    border-top: 1px solid rgb(15 42 58 / 0.1);
+  }
+
+  .sss-upsell__heading {
+    margin: 0 0 14px;
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+{% endstylesheet %}
