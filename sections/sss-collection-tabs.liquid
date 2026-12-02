@@ -62,6 +62,20 @@
         <sss-scroller class="sss-scroller">
           <ul class="sss-scroller__track" data-sss-track role="list">
             {%- if collection != blank -%}
+              {%- if block.settings.promo_image != blank -%}
+                <li class="sss-scroller__item sss-scroller__item--promo">
+                  <a class="sss-promo-card" href="{{ collection.url }}">
+                    {{ block.settings.promo_image | image_url: width: 900 | image_tag: widths: '400, 600, 900', sizes: '(min-width: 990px) 25vw, 70vw', loading: 'lazy', alt: '' }}
+                    <span class="sss-promo-card__content">
+                      <span class="sss-promo-card__heading">{{ block.settings.promo_heading | default: collection.title | escape }}</span>
+                      <span class="sss-promo-card__cta">
+                        {{- block.settings.link_label | default: collection.title | escape -}}
+                        {% render 'sss-icon', name: 'arrow-right', size: 16 %}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              {%- endif -%}
               {%- for product in collection.products limit: limit -%}
                 <li class="sss-scroller__item">
                   {% render 'sss-product-card', product: product %}
@@ -113,6 +127,31 @@
 <script src="{{ 'sss-components.js' | asset_url }}" type="module" fetchpriority="low"></script>
 
 {% stylesheet %}
+  .sss-promo-card {
+    position: relative;
+    display: block;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    border-radius: var(--sss-radius);
+    background: var(--sss-navy);
+    color: #fff;
+    text-decoration: none;
+    isolation: isolate;
+  }
+
+  .sss-promo-card img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--sss-ease); }
+  .sss-promo-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(15 42 58 / 0.75), rgb(15 42 58 / 0.05) 55%); }
+  .sss-promo-card:hover img { transform: scale(1.04); }
+  .sss-promo-card:focus-visible { outline: 2px solid var(--sss-navy); outline-offset: 4px; }
+
+  .sss-promo-card__content { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.4vw, 32px); }
+  .sss-promo-card__heading { max-width: 12ch; font-family: var(--font-heading--family); font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.375rem); line-height: 1.05; }
+  .sss-promo-card__cta {
+    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding-bottom: 2px; border-bottom: 1px solid currentColor;
+    font-family: var(--font-subheading--family); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
   .sss-endcard {
     display: flex;
     flex-direction: column;
@@ -254,7 +293,9 @@
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "text", "id": "label", "label": "Tab label", "info": "Defaults to the collection title" },
         { "type": "checkbox", "id": "show_link", "label": "Show link to collection", "default": true },
-        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all" }
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all" },
+        { "type": "image_picker", "id": "promo_image", "label": "Promo card image", "info": "Shows a large image card before the products" },
+        { "type": "text", "id": "promo_heading", "label": "Promo card heading" }
       ]
     }
   ],

@@ -1,0 +1,127 @@
+{% comment %}
+  Section contract.
+  Photo strip in the style of an Instagram feed: heading (e.g. "@sandseasurf"), a "Follow us" link and a
+  row of square images, each optionally linking to a product or collection. Uses the shop's own photos
+  (images are chosen in the editor; nothing is pulled from Instagram).
+  @example
+  <!-- Homepage, above the footer -->
+{% endcomment %}
+
+<div
+  class="sss-section sss-scheme--{{ section.settings.scheme }}"
+  style="--sss-pad-top: {{ section.settings.padding_top }}px; --sss-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="sss-container">
+    <div class="sss-section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="sss-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="sss-heading sss-heading--sm">{{ section.settings.heading | escape }}</h2>
+      </div>
+      {%- if section.settings.link != blank -%}
+        <a class="sss-link-arrow" href="{{ section.settings.link }}" {% if section.settings.link contains 'http' %}target="_blank" rel="noopener"{% endif %}>
+          {{- section.settings.link_label | escape -}}
+          {% render 'sss-icon', name: 'arrow-right', size: 16 %}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+  <ul class="sss-gallery" role="list">
+    {%- for block in section.blocks -%}
+      <li class="sss-gallery__item" {{ block.shopify_attributes }}>
+        {%- capture img -%}
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 700 | image_tag: widths: '300, 500, 700', sizes: '(min-width: 990px) 17vw, 45vw', loading: 'lazy', alt: block.settings.alt, style: block.settings.focal }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag }}
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- if block.settings.link != blank -%}
+          <a class="sss-gallery__link" href="{{ block.settings.link }}">
+            {{ img }}
+            <span class="sss-gallery__hover">{% render 'sss-icon', name: 'eye', size: 22 %}<span class="visually-hidden-sss">{{ block.settings.alt | escape }}</span></span>
+          </a>
+        {%- else -%}
+          <span class="sss-gallery__link">{{ img }}</span>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .sss-gallery {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0 6px;
+    list-style: none;
+  }
+
+  @media (max-width: 989px) { .sss-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .sss-gallery__link { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--sss-sand); }
+  .sss-gallery__link img,
+  .sss-gallery__link svg { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--sss-ease); }
+
+  .sss-gallery__hover {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(15 42 58 / 0.35);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .sss-gallery__link:hover img { transform: scale(1.06); }
+  .sss-gallery__link:hover .sss-gallery__hover,
+  .sss-gallery__link:focus-visible .sss-gallery__hover { opacity: 1; }
+  .sss-gallery__link:focus-visible { outline: 2px solid var(--sss-fg); outline-offset: 2px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS photo gallery",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Life by the sea" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Seen around St Ives" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Follow us" },
+    { "type": "url", "id": "link", "label": "Link (e.g. Instagram profile)" },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "cream",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "white", "label": "White" },
+        { "value": "sand", "label": "Sand" },
+        { "value": "navy", "label": "Navy" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select", "id": "focal", "label": "Image focus", "default": "object-position: center",
+          "options": [
+            { "value": "object-position: center", "label": "Centre" },
+            { "value": "object-position: center top", "label": "Top" }
+          ]
+        },
+        { "type": "text", "id": "alt", "label": "Description (for screen readers)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "SSS photo gallery", "blocks": [{ "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }] }]
+}
+{% endschema %}

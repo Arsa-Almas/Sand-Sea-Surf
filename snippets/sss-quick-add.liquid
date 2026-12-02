@@ -1,0 +1,140 @@
+{% doc %}
+  Quick add for Sand Sea & Surf product cards: an "Add" button and an option panel (colour, size...) that
+  adds the chosen variant to the cart and opens the cart drawer (assets/sss-quick-add.js). Sold-out
+  products show a disabled button.
+
+  @param {product} product - The product
+
+  @example
+  {% render 'sss-quick-add', product: product %}
+{% enddoc %}
+
+<sss-quick-add
+  class="sss-qa"
+  data-added-text="{{ 'sss.quick_add.added' | t | escape }}"
+  data-error-text="{{ 'sss.quick_add.error' | t | escape }}"
+>
+  <script type="application/json" data-variants>
+    [
+      {%- for variant in product.variants -%}
+        {"id": {{ variant.id }}, "available": {{ variant.available | json }}, "options": {{ variant.options | json }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+
+  {%- if product.available -%}
+    <button
+      type="button"
+      class="sss-qa__open"
+      data-open
+      aria-expanded="false"
+      aria-label="{{ 'sss.quick_add.add_named' | t: title: product.title | escape }}"
+    >
+      {% render 'sss-icon', name: 'bag', size: 16 %}
+      <span>{{ 'sss.quick_add.add' | t }}</span>
+    </button>
+  {%- else -%}
+    <button type="button" class="sss-qa__open" disabled>{{ 'sss.card.sold_out' | t }}</button>
+  {%- endif -%}
+
+  {%- unless product.has_only_default_variant -%}
+    <div class="sss-qa__panel" data-panel hidden>
+      <div class="sss-qa__head">
+        <p class="sss-qa__title">{{ 'sss.quick_add.choose' | t }}</p>
+        <button type="button" class="sss-qa__close" data-close aria-label="{{ 'sss.quick_add.close' | t }}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      {%- for option in product.options_with_values -%}
+        <fieldset class="sss-qa__option" data-option-index="{{ forloop.index0 }}">
+          <legend class="sss-qa__legend">{{ option.name | escape }}</legend>
+          <div class="sss-qa__values">
+            {%- for value in option.values -%}
+              <button type="button" class="sss-qa__value" data-value="{{ value | escape }}" aria-pressed="false">
+                {{- value | escape -}}
+              </button>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+    </div>
+  {%- endunless -%}
+  <p class="visually-hidden-sss" data-status role="status"></p>
+</sss-quick-add>
+
+<script src="{{ 'sss-quick-add.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  sss-quick-add { display: block; }
+
+  .sss-qa__open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--sss-navy);
+    border-radius: var(--sss-pill);
+    background: var(--sss-navy);
+    color: var(--sss-cream);
+    font-family: var(--font-subheading--family);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .sss-qa__open:hover:not([disabled]) { background: transparent; color: var(--sss-navy); }
+  .sss-qa__open:focus-visible { outline: 2px solid var(--sss-navy); outline-offset: 3px; }
+  .sss-qa__open[disabled] { opacity: 0.45; cursor: default; }
+  sss-quick-add[busy] .sss-qa__open { opacity: 0.6; pointer-events: none; }
+
+  .sss-qa__panel {
+    position: absolute;
+    inset: auto 8px 8px;
+    z-index: 3;
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border-radius: var(--sss-radius-sm);
+    background: rgb(255 255 255 / 0.97);
+    color: var(--sss-navy);
+    box-shadow: var(--sss-shadow);
+    animation: sss-qa-in 0.25s var(--sss-ease);
+  }
+
+  .sss-qa__panel[hidden] { display: none; }
+
+  @keyframes sss-qa-in { from { opacity: 0; transform: translateY(8px); } }
+
+  .sss-qa__head { display: flex; align-items: center; justify-content: space-between; }
+  .sss-qa__title { margin: 0; font-family: var(--font-subheading--family); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .sss-qa__close { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--sss-sand); color: inherit; cursor: pointer; }
+
+  .sss-qa__option { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .sss-qa__legend { margin-bottom: 6px; padding: 0; font-size: 0.75rem; opacity: 0.7; }
+  .sss-qa__values { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .sss-qa__value {
+    min-width: 40px;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 1px solid rgb(15 42 58 / 0.22);
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  .sss-qa__value:hover:not([disabled]) { border-color: var(--sss-navy); }
+  .sss-qa__value[aria-pressed='true'] { border-color: var(--sss-navy); background: var(--sss-navy); color: #fff; }
+  .sss-qa__value[disabled] { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
+  .sss-qa__value:focus-visible { outline: 2px solid var(--sss-navy); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) { .sss-qa__panel { animation: none; } }
+{% endstylesheet %}

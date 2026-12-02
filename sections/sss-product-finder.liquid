@@ -1,0 +1,178 @@
+{% comment %}
+  Section contract.
+  Sentence-style product finder: "I'm shopping for [category] in size [size]" + button. Category options
+  come from "Category" blocks (collection + label); sizes from a comma-separated setting. On submit it opens
+  the chosen collection, adding the size as a storefront filter (filter.v.option.size) when one is picked.
+  Works without JavaScript too (plain GET to the first collection).
+  @example
+  <!-- Homepage after the bestsellers; product page "Still not sure?" -->
+{% endcomment %}
+
+{%- liquid
+  assign sizes = section.settings.sizes | split: ','
+  assign first_url = '/collections/all'
+  assign first_block = section.blocks | first
+  if first_block.settings.collection != blank
+    assign first_url = first_block.settings.collection.url
+  endif
+-%}
+
+<div
+  class="sss-section sss-scheme--{{ section.settings.scheme }}"
+  style="--sss-pad-top: {{ section.settings.padding_top }}px; --sss-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="sss-container">
+    <div class="sss-finder{% if section.settings.image == blank %} sss-finder--no-image{% endif %}">
+      <sss-finder class="sss-finder__body" data-filter-param="filter.v.option.size">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="sss-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="sss-heading sss-heading--sm">{{ section.settings.heading | escape }}</h2>
+        <form class="sss-finder__form" action="{{ first_url }}" method="get">
+          <p class="sss-finder__sentence">
+            <span>{{ 'sss.finder.shopping_for' | t }}</span>
+            <span class="sss-finder__select">
+              <label class="visually-hidden-sss" for="SssFinderCat-{{ section.id }}">{{ 'sss.finder.category' | t }}</label>
+              <select id="SssFinderCat-{{ section.id }}" name="collection">
+                {%- for block in section.blocks -%}
+                  {%- assign c = block.settings.collection -%}
+                  <option value="{{ c.url | default: '/collections/all' }}" {{ block.shopify_attributes }}>
+                    {{- block.settings.label | default: c.title | default: 'All products' | escape -}}
+                  </option>
+                {%- endfor -%}
+              </select>
+              {% render 'sss-icon', name: 'chevron-right', size: 14 %}
+            </span>
+            <span>{{ 'sss.finder.in_size' | t }}</span>
+            <span class="sss-finder__select">
+              <label class="visually-hidden-sss" for="SssFinderSize-{{ section.id }}">{{ 'sss.finder.size' | t }}</label>
+              <select id="SssFinderSize-{{ section.id }}" name="filter">
+                <option value="">{{ 'sss.finder.any_size' | t }}</option>
+                {%- for size in sizes -%}
+                  {%- assign s = size | strip -%}
+                  {%- if s != blank -%}<option value="{{ s | escape }}">{{ s | escape }}</option>{%- endif -%}
+                {%- endfor -%}
+              </select>
+              {% render 'sss-icon', name: 'chevron-right', size: 14 %}
+            </span>
+          </p>
+          <button type="submit" class="sss-button">
+            {{- section.settings.button | escape -}}
+            {% render 'sss-icon', name: 'arrow-right', size: 16 %}
+          </button>
+        </form>
+        {%- if section.settings.help != blank -%}
+          <p class="sss-finder__help">
+            {{ section.settings.help | escape }}
+            {%- if section.settings.help_link != blank %}
+              <a href="{{ section.settings.help_link }}">{{ section.settings.help_link_label | escape }}</a>
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+      </sss-finder>
+      {%- if section.settings.image != blank -%}
+        <div class="sss-finder__media">
+          {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '500, 800, 1200', sizes: '(min-width: 990px) 40vw, 100vw', loading: 'lazy', alt: '' }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'sss-components.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  sss-finder { display: block; }
+
+  .sss-finder {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: var(--sss-radius);
+    background: var(--sss-card);
+  }
+
+  .sss-finder--no-image { grid-template-columns: 1fr; }
+
+  @media (max-width: 849px) { .sss-finder { grid-template-columns: 1fr; } .sss-finder__media { order: -1; aspect-ratio: 16 / 9; } }
+
+  .sss-finder__body { padding: clamp(28px, 5vw, 64px); }
+
+  .sss-finder__form { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; margin-top: 24px; }
+
+  .sss-finder__sentence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 14px;
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem);
+    line-height: 1.4;
+  }
+
+  .sss-finder__select { position: relative; display: inline-flex; align-items: center; }
+
+  .sss-finder .sss-finder__select select {
+    appearance: none;
+    min-height: 0;
+    padding: 0 28px 4px 2px;
+    border: 0;
+    border-bottom: 2px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sss-sea);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .sss-finder__select select:focus-visible { outline: 2px solid var(--sss-fg); outline-offset: 4px; }
+  .sss-finder__select .sss-icon { position: absolute; right: 4px; transform: rotate(90deg); pointer-events: none; color: var(--sss-sea); }
+
+  .sss-finder__help { margin: 20px 0 0; color: var(--sss-muted); font-size: 0.9375rem; }
+  .sss-finder__help a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  .sss-finder__media { position: relative; min-height: 260px; }
+  .sss-finder__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS product finder",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find your fit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Not sure where to start?" },
+    { "type": "text", "id": "sizes", "label": "Sizes (comma separated)", "default": "XS, S, M, L, XL, XXL, UK 3, UK 4, UK 5, UK 6, UK 7, UK 8" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Show me" },
+    { "type": "text", "id": "help", "label": "Help line", "default": "Still stuck?" },
+    { "type": "text", "id": "help_link_label", "label": "Help link label", "default": "Ask us" },
+    { "type": "url", "id": "help_link", "label": "Help link" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "cream",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "white", "label": "White" },
+        { "value": "sand", "label": "Sand" },
+        { "value": "navy", "label": "Navy" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the collection title" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "SSS product finder", "blocks": [{ "type": "category" }, { "type": "category" }] }]
+}
+{% endschema %}

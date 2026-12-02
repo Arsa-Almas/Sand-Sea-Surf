@@ -100,6 +100,13 @@
                 "price"
               ]
             },
+            "chips": {
+              "type": "sss-feature-chips",
+              "settings": {
+                "limit": 5
+              },
+              "blocks": {}
+            },
             "divider": {
               "type": "_divider",
               "settings": {
@@ -156,6 +163,15 @@
                 }
               },
               "block_order": []
+            },
+            "pair": {
+              "type": "sss-pair-with",
+              "settings": {
+                "heading": "Goes well with",
+                "product": "sand-sea-surf-beanie",
+                "alt_product": "st-ives-fleece"
+              },
+              "blocks": {}
             },
             "trust": {
               "type": "sss-buy-trust",
@@ -286,10 +302,12 @@
           },
           "block_order": [
             "header",
+            "chips",
             "divider",
             "variants",
             "inventory",
             "buy",
+            "pair",
             "trust",
             "info"
           ]
@@ -308,85 +326,247 @@
       },
       "block_order": []
     },
-    "story": {
-      "type": "media-with-content",
+    "strip": {
+      "type": "sss-trust-bar",
       "blocks": {
-        "media": {
-          "type": "_media-without-appearance",
-          "static": true,
+        "item_0": {
+          "type": "item",
           "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/st-ives-hoodie-sand-back.jpg",
-            "image_position": "cover"
-          }
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "text": "Own-label clothing from our Cornish shop",
+            "link": ""
+          },
+          "blocks": {}
         },
-        "content": {
-          "type": "_content-without-appearance",
-          "static": true,
+        "item_1": {
+          "type": "item",
           "settings": {
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 20
+            "icon": "shirt",
+            "title": "Sizes XS to XXL",
+            "text": "Relaxed, roomy fits for every body",
+            "link": ""
           },
-          "blocks": {
-            "caption": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Why Sand Sea &amp; Surf</p>",
-                "width": "100%",
-                "type_preset": "h6"
-              },
-              "blocks": {}
-            },
-            "heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Designed by the harbour in St Ives</h2>",
-                "width": "100%",
-                "type_preset": "h2",
-                "wrap": "balance"
-              },
-              "blocks": {}
-            },
-            "body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>We are an independent shop in St Ives, Cornwall. Our own-label hoodies, sweatshirts and fleeces carry designs inspired by the harbour, the lighthouse and the waves we see every day, made for salty air, windy walks and cool evenings by the sea.</p>",
-                "width": "100%",
-                "type_preset": "rte",
-                "max_width": "narrow"
-              },
-              "blocks": {}
-            },
-            "cta": {
-              "type": "button",
-              "settings": {
-                "label": "Shop all clothing",
-                "link": "shopify://collections/clothing",
-                "style_class": "button-secondary",
-                "width": "fit-content",
-                "width_mobile": "fit-content"
-              },
-              "blocks": {}
-            }
+          "blocks": {}
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Pay safely with trusted providers",
+            "link": ""
           },
-          "block_order": [
-            "caption",
-            "heading",
-            "body",
-            "cta"
-          ]
+          "blocks": {}
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Real people, real help",
+            "text": "Sizing questions? Message us",
+            "link": "shopify://pages/contact"
+          },
+          "blocks": {}
         }
       },
       "settings": {
-        "media_position": "right",
-        "media_width": "medium",
-        "media_height": "60svh",
-        "section_width": "full-width",
-        "extend_media": true,
-        "background_color": "{{ settings.color_palette.color2 }}"
+        "heading": "",
+        "bordered": false,
+        "scheme": "navy",
+        "padding_top": 24,
+        "padding_bottom": 24
       },
-      "block_order": []
+      "block_order": [
+        "item_0",
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "features": {
+      "type": "sss-key-features",
+      "blocks": {
+        "feature_0": {
+          "type": "feature",
+          "settings": {
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "summary": "Own-label prints from our Cornish shop",
+            "detail": "<p>Our designs are inspired by the harbour, the lighthouse and the waves we see every day in St Ives.</p>"
+          },
+          "blocks": {}
+        },
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "shirt",
+            "title": "Relaxed, easy fit",
+            "summary": "Roomy cuts made for layering",
+            "detail": "<p>Clothing comes in sizes XS to XXL (see the size options above). Between sizes? Message us and we will help you choose.</p>"
+          },
+          "blocks": {}
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "wave",
+            "title": "Made for the coast",
+            "summary": "Cosy layers for breezy days",
+            "detail": "<p>Throw it on over a tee for a beach walk, or under a fleece when the evening breeze picks up.</p>"
+          },
+          "blocks": {}
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "heart",
+            "title": "Easy care",
+            "summary": "Keep it looking its best",
+            "detail": "<p>Follow the care label inside. Washing inside out at a low temperature helps keep prints looking their best.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Why you'll love it",
+        "heading": "Made for life by the sea",
+        "text": "Every Sand Sea & Surf piece starts in our shop in St Ives, made for windy harbour walks and cool evenings on the beach.",
+        "image_position": "left",
+        "scheme": "white",
+        "padding_top": 88,
+        "padding_bottom": 88
+      },
+      "block_order": [
+        "feature_0",
+        "feature_1",
+        "feature_2",
+        "feature_3"
+      ]
+    },
+    "layers": {
+      "type": "sss-layer-steps",
+      "blocks": {
+        "step_0": {
+          "type": "step",
+          "settings": {
+            "label": "Base layer",
+            "product": "sand-sea-surf-crew-neck-sweatshirt"
+          },
+          "blocks": {}
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Mid layer",
+            "product": "st-ives-hoodie"
+          },
+          "blocks": {}
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Outer layer",
+            "product": "st-ives-fleece"
+          },
+          "blocks": {}
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Finish",
+            "product": "sand-sea-surf-beanie"
+          },
+          "blocks": {}
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "On the sand",
+            "product": "ella-woven-sliders"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Style it",
+        "heading": "Build your coastal layers",
+        "text": "Complete the look, from base layer to sliders.",
+        "scheme": "cream",
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "block_order": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "badges": {
+      "type": "sss-badges-band",
+      "blocks": {
+        "badge_0": {
+          "type": "badge",
+          "settings": {
+            "icon": "heart",
+            "title": "Independent shop",
+            "text": "Based in St Ives, Cornwall"
+          },
+          "blocks": {}
+        },
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "pin",
+            "title": "Designed in St Ives",
+            "text": "Own-label prints"
+          },
+          "blocks": {}
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "wave",
+            "title": "Made for the coast",
+            "text": "Cosy, easy layers"
+          },
+          "blocks": {}
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Trusted payments"
+          },
+          "blocks": {}
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "chat",
+            "title": "Real people",
+            "text": "Help with sizing"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "scheme": "navy",
+        "padding_top": 64,
+        "padding_bottom": 64
+      },
+      "block_order": [
+        "badge_0",
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ]
     },
     "more": {
       "type": "sss-collection-tabs",
@@ -423,7 +603,7 @@
         }
       },
       "settings": {
-        "eyebrow": "Complete the look",
+        "eyebrow": "You may also like",
         "heading": "Pair it with",
         "products_to_show": 8,
         "scheme": "white",
@@ -434,6 +614,62 @@
         "tab_0",
         "tab_1",
         "tab_2"
+      ]
+    },
+    "finder": {
+      "type": "sss-product-finder",
+      "blocks": {
+        "cat_0": {
+          "type": "category",
+          "settings": {
+            "collection": "hoodies",
+            "label": "hoodies"
+          },
+          "blocks": {}
+        },
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "collection": "sweatshirts-quarter-zips",
+            "label": "sweatshirts"
+          },
+          "blocks": {}
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "collection": "fleeces",
+            "label": "fleeces"
+          },
+          "blocks": {}
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "collection": "footwear",
+            "label": "footwear"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "eyebrow": "Still not sure?",
+        "heading": "Find your perfect layer",
+        "sizes": "XS, S, M, L, XL, XXL, UK 3, UK 4, UK 5, UK 6, UK 7, UK 8",
+        "button": "Show me",
+        "help": "Still stuck?",
+        "help_link_label": "Ask us about sizing",
+        "help_link": "shopify://pages/contact",
+        "image": "shopify://shop_images/st-ives-fleece-cream-2.jpg",
+        "scheme": "cream",
+        "padding_top": 24,
+        "padding_bottom": 24
+      },
+      "block_order": [
+        "cat_0",
+        "cat_1",
+        "cat_2",
+        "cat_3"
       ]
     },
     "recent": {
@@ -515,8 +751,12 @@
   },
   "order": [
     "main",
-    "story",
+    "strip",
+    "features",
+    "layers",
+    "badges",
     "more",
+    "finder",
     "recent",
     "faq"
   ]

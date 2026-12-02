@@ -1,0 +1,130 @@
+{% comment %}
+  Section contract.
+  "Why you'll love it": large image on one side, heading and an accordion of features on the other (icon,
+  title, one-line summary, expandable detail). On product pages the image defaults to the product's second
+  photo, so it fits every product without extra setup.
+  @example
+  <!-- Product template under the buy box -->
+{% endcomment %}
+
+{%- liquid
+  assign image = section.settings.image
+  if image == blank and product
+    assign image = product.media[1].preview_image | default: product.featured_image
+  endif
+-%}
+
+<div
+  class="sss-section sss-scheme--{{ section.settings.scheme }}"
+  style="--sss-pad-top: {{ section.settings.padding_top }}px; --sss-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="sss-container sss-kf{% if section.settings.image_position == 'right' %} sss-kf--right{% endif %}">
+    <div class="sss-kf__media">
+      {%- if image != blank -%}
+        {{ image | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: '' }}
+      {%- else -%}
+        {{ 'product-apparel-2' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    <div class="sss-kf__body">
+      {%- if section.settings.eyebrow != blank -%}<p class="sss-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="sss-heading">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p class="sss-lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+      <div class="sss-kf__list">
+        {%- for block in section.blocks -%}
+          <details class="sss-kf__item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="sss-kf__summary">
+              <span class="sss-kf__icon">{% render 'sss-icon', name: block.settings.icon, size: 20 %}</span>
+              <span class="sss-kf__titles">
+                <span class="sss-kf__title">{{ block.settings.title | escape }}</span>
+                {%- if block.settings.summary != blank -%}<span class="sss-kf__sub">{{ block.settings.summary | escape }}</span>{%- endif -%}
+              </span>
+              <span class="sss-kf__toggle" aria-hidden="true">{% render 'sss-icon', name: 'plus', size: 18 %}</span>
+            </summary>
+            {%- if block.settings.detail != blank -%}
+              <div class="sss-kf__detail">{{ block.settings.detail }}</div>
+            {%- endif -%}
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .sss-kf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+  .sss-kf--right .sss-kf__media { order: 2; }
+  @media (max-width: 849px) { .sss-kf { grid-template-columns: 1fr; } .sss-kf--right .sss-kf__media { order: 0; } }
+
+  .sss-kf__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--sss-radius); background: var(--sss-sand); }
+  .sss-kf__media img, .sss-kf__media svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .sss-kf__list { margin-top: 28px; border-top: 1px solid var(--sss-line); }
+  .sss-kf__item { border-bottom: 1px solid var(--sss-line); }
+  .sss-kf__summary { display: flex; align-items: center; gap: 16px; padding: 18px 0; list-style: none; cursor: pointer; }
+  .sss-kf__summary::-webkit-details-marker { display: none; }
+  .sss-kf__summary:focus-visible { outline: 2px solid var(--sss-fg); outline-offset: 2px; }
+  .sss-kf__icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sss-card); }
+  .sss-kf__titles { display: flex; flex: 1; flex-direction: column; gap: 2px; }
+  .sss-kf__title { font-weight: 600; }
+  .sss-kf__sub { font-size: 0.875rem; color: var(--sss-muted); }
+  .sss-kf__toggle { flex: none; transition: transform 0.3s var(--sss-ease); }
+  .sss-kf__item[open] .sss-kf__toggle { transform: rotate(45deg); }
+  .sss-kf__detail { padding: 0 0 20px 60px; color: var(--sss-muted); line-height: 1.6; }
+  .sss-kf__detail p { margin: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS key features",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why you'll love it" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made for the coast" },
+    { "type": "text", "id": "text", "label": "Intro" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "On product pages, defaults to the product's second photo" },
+    {
+      "type": "select", "id": "image_position", "label": "Image position", "default": "left",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }]
+    },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "white",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "white", "label": "White" },
+        { "value": "sand", "label": "Sand" },
+        { "value": "navy", "label": "Navy" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "wave",
+          "options": [
+            { "value": "wave", "label": "Sea" }, { "value": "pin", "label": "Location" }, { "value": "shirt", "label": "Clothing" },
+            { "value": "ruler", "label": "Sizing" }, { "value": "leaf", "label": "Leaf" }, { "value": "heart", "label": "Heart" },
+            { "value": "check", "label": "Tick" }, { "value": "chat", "label": "Help" }, { "value": "gift", "label": "Gift" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Designed in St Ives" },
+        { "type": "text", "id": "summary", "label": "One-line summary" },
+        { "type": "richtext", "id": "detail", "label": "Detail" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "SSS key features", "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }] }]
+}
+{% endschema %}

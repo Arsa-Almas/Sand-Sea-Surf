@@ -1,0 +1,165 @@
+{% comment %}
+  Section contract.
+  Row of round collection thumbnails with labels (quick category jump, like a store's "shop by" bar).
+  Each block links a collection (image defaults to the collection image) or, with no collection, the
+  "Shop all" page using the block image or a grid icon. Scrolls sideways on small screens.
+  @example
+  <!-- Homepage, under the trust bar; collection page "Keep exploring" -->
+{% endcomment %}
+
+<div
+  class="sss-section sss-scheme--{{ section.settings.scheme }}"
+  style="--sss-pad-top: {{ section.settings.padding_top }}px; --sss-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="sss-container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="sss-circles__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="sss-circles" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign image = block.settings.image | default: c.featured_image
+          assign title = block.settings.title | default: c.title
+          assign url = c.url | default: '/collections/all'
+          assign is_current = false
+          if collection and c and collection.handle == c.handle
+            assign is_current = true
+          endif
+        -%}
+        <li class="sss-circles__item" {{ block.shopify_attributes }}>
+          <a class="sss-circles__link" href="{{ url }}" {% if is_current %}aria-current="page"{% endif %}>
+            <span class="sss-circles__media">
+              {%- if image != blank -%}
+                {{ image | image_url: width: 320 | image_tag: widths: '160, 240, 320', sizes: '128px', loading: 'lazy', alt: '', style: block.settings.focal }}
+              {%- else -%}
+                <svg class="sss-circles__grid" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+              {%- endif -%}
+            </span>
+            <span class="sss-circles__title">{{ title | escape }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .sss-circles__heading {
+    margin: 0 0 24px;
+    text-align: center;
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sss-muted);
+  }
+
+  .sss-circles {
+    display: flex;
+    justify-content: center;
+    gap: clamp(16px, 2.6vw, 40px);
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+  }
+
+  @media (max-width: 989px) {
+    .sss-circles {
+      justify-content: flex-start;
+      margin-inline: calc(var(--page-margin, 20px) * -1);
+      padding-inline: var(--page-margin, 20px);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .sss-circles::-webkit-scrollbar { display: none; }
+  }
+
+  .sss-circles__item { flex: none; scroll-snap-align: start; }
+
+  .sss-circles__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: clamp(84px, 9vw, 124px);
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .sss-circles__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--sss-sand);
+    box-shadow: 0 0 0 1px var(--sss-line);
+    transition: box-shadow 0.3s var(--sss-ease);
+  }
+
+  .sss-circles__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--sss-ease); }
+
+  .sss-circles__link:hover .sss-circles__media,
+  .sss-circles__link[aria-current] .sss-circles__media { box-shadow: 0 0 0 2px var(--sss-bg), 0 0 0 4px var(--sss-fg); }
+  .sss-circles__link:hover .sss-circles__media img { transform: scale(1.08); }
+  .sss-circles__link:focus-visible { outline: none; }
+  .sss-circles__link:focus-visible .sss-circles__media { box-shadow: 0 0 0 2px var(--sss-bg), 0 0 0 4px var(--sss-fg); }
+
+  .sss-circles__title {
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SSS category circles",
+  "tag": "section",
+  "class": "sss-section-wrapper",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Small heading" },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "cream",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "white", "label": "White" },
+        { "value": "sand", "label": "Sand" },
+        { "value": "navy", "label": "Navy" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "circle",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty to link to all products" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image" },
+        {
+          "type": "select", "id": "focal", "label": "Image focus", "default": "object-position: center",
+          "options": [
+            { "value": "object-position: center", "label": "Centre" },
+            { "value": "object-position: center top", "label": "Top" },
+            { "value": "object-position: center 25%", "label": "Upper quarter" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Label", "info": "Defaults to the collection title" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "SSS category circles", "blocks": [{ "type": "circle" }, { "type": "circle" }, { "type": "circle" }, { "type": "circle" }] }]
+}
+{% endschema %}

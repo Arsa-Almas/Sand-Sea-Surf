@@ -5,6 +5,9 @@
  *   Markup: [data-sss-track] (scroll container), [data-sss-prev], [data-sss-next] (buttons).
  * <sss-tabs>      Accessible tabs (WAI-ARIA tabs pattern, automatic activation, arrow keys/Home/End).
  *   Markup: [role="tab"][aria-controls] buttons and [role="tabpanel"] panels.
+ * <sss-slider>    Fading hero slideshow. Markup: [data-slide] slides, [data-dot] buttons, [data-prev]/[data-next].
+ *   Attributes: data-autoplay ("true"), data-interval (ms). Pauses on hover/focus, off with reduced motion.
+ * <sss-finder>    "I'm shopping for X in Y" product finder: builds the collection URL (+ optional filter) on submit.
  * <sss-recently-viewed>  Remembers product handles in localStorage and shows the shopper's recent products.
  *   Attributes: data-current (handle of the product on this page, or empty), data-limit, data-root (shop root URL).
  *   Markup: [data-sss-track] list to fill. Cards are server-rendered by the "sss-card" product view.
@@ -145,6 +148,107 @@ class SssRecentlyViewed extends HTMLElement {
   }
 }
 
+class SssSlider extends HTMLElement {
+  /** @type {AbortController | undefined} */
+  #controller;
+  #index = 0;
+  /** @type {number | undefined} */
+  #timer;
+  #paused = false;
+
+  connectedCallback() {
+    this.#controller = new AbortController();
+    const { signal } = this.#controller;
+    if (this.slides.length < 2) return;
+    this.show(0);
+    this.querySelector('[data-prev]')?.addEventListener('click', () => this.show(this.#index - 1, true), { signal });
+    this.querySelector('[data-next]')?.addEventListener('click', () => this.show(this.#index + 1, true), { signal });
+    this.querySelectorAll('[data-dot]').forEach((dot) =>
+      dot.addEventListener('click', () => this.show(Number(dot.getAttribute('data-dot')), true), { signal })
+    );
+    const pause = () => { this.#paused = true; this.#stop(); };
+    const resume = () => { this.#paused = false; this.#play(); };
+    this.addEventListener('mouseenter', pause, { signal });
+    this.addEventListener('mouseleave', resume, { signal });
+    this.addEventListener('focusin', pause, { signal });
+    this.addEventListener('focusout', resume, { signal });
+    // simple swipe
+    let startX = 0;
+    this.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true, signal });
+    this.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) this.show(this.#index + (dx < 0 ? 1 : -1), true);
+    }, { passive: true, signal });
+    document.addEventListener('visibilitychange', () => (document.hidden ? this.#stop() : this.#play()), { signal });
+    this.#play();
+  }
+
+  disconnectedCallback() {
+    this.#controller?.abort();
+    this.#stop();
+  }
+
+  get slides() {
+    return /** @type {HTMLElement[]} */ (Array.from(this.querySelectorAll('[data-slide]')));
+  }
+
+  get #autoplay() {
+    return this.dataset.autoplay === 'true' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /** @param {number} index @param {boolean} [user] */
+  show(index, user = false) {
+    const slides = this.slides;
+    this.#index = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === this.#index;
+      slide.toggleAttribute('data-active', active);
+      slide.toggleAttribute('inert', !active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    this.querySelectorAll('[data-dot]').forEach((dot, i) => dot.setAttribute('aria-selected', String(i === this.#index)));
+    if (user) { this.#stop(); this.#play(); }
+  }
+
+  #play() {
+    if (!this.#autoplay || this.#paused || this.#timer) return;
+    // restart the progress animation on the active dot
+    this.removeAttribute('data-playing');
+    void this.offsetWidth;
+    this.toggleAttribute('data-playing', true);
+    this.#timer = window.setInterval(() => {
+      this.show(this.#index + 1);
+      this.removeAttribute('data-playing');
+      void this.offsetWidth;
+      this.toggleAttribute('data-playing', true);
+    }, Number(this.dataset.interval) || 6000);
+  }
+
+  #stop() {
+    window.clearInterval(this.#timer);
+    this.#timer = undefined;
+    this.removeAttribute('data-playing');
+  }
+}
+
+class SssFinder extends HTMLElement {
+  connectedCallback() {
+    const form = this.querySelector('form');
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const collection = String(data.get('collection') || '/collections/all');
+      const url = new URL(collection, window.location.origin);
+      const param = this.dataset.filterParam;
+      const value = String(data.get('filter') || '');
+      if (param && value) url.searchParams.set(param, value);
+      window.location.assign(url.toString());
+    });
+  }
+}
+
+if (!customElements.get('sss-slider')) customElements.define('sss-slider', SssSlider);
+if (!customElements.get('sss-finder')) customElements.define('sss-finder', SssFinder);
 if (!customElements.get('sss-recently-viewed')) customElements.define('sss-recently-viewed', SssRecentlyViewed);
 if (!customElements.get('sss-scroller')) customElements.define('sss-scroller', SssScroller);
 if (!customElements.get('sss-tabs')) customElements.define('sss-tabs', SssTabs);

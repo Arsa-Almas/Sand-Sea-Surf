@@ -381,6 +381,21 @@
     }
   },
   "sss": {
+    "finder": {
+      "shopping_for": "I am shopping for",
+      "in_size": "in size",
+      "category": "Category",
+      "size": "Size",
+      "any_size": "any size"
+    },
+    "quick_add": {
+      "add": "Add",
+      "add_named": "Add {{ title }} to cart",
+      "added": "Added to cart",
+      "error": "Sorry, that could not be added. Please try again.",
+      "choose": "Choose your options",
+      "close": "Close"
+    },
     "card": {
       "sold_out": "Sold out",
       "sale": "Sale",

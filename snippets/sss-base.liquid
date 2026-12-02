@@ -231,6 +231,14 @@
   .product-grid .product-card .product-title,
   .product-grid .product-card a[ref='productTitleLink'] { font-weight: 500; }
 
+  /* Horizon grid cards: quick-add button always visible (not only on hover), in brand navy */
+  product-card .quick-add__button { opacity: 1; }
+  product-card button.quick-add__button {
+    background: var(--sss-navy);
+    color: var(--sss-cream);
+    box-shadow: 0 4px 14px rgb(15 42 58 / 0.18);
+  }
+
   /* Product media: soft rounded corners across cards, galleries and collection tiles */
   .product-card .card-gallery,
   .product-card__image,
