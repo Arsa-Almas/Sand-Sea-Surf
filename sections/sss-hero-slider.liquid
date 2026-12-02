@@ -35,7 +35,7 @@
         {% endunless %}
         {{ block.shopify_attributes }}
       >
-        <div class="sss-hero__media">
+        <div class="sss-hero__media{% if block.settings.image_2 != blank %} sss-hero__media--duo{% endif %}">
           {%- if block.settings.image != blank -%}
             {%- liquid
               assign loading = 'lazy'
@@ -48,7 +48,16 @@
             {%- if block.settings.image_mobile != blank -%}
               {{ block.settings.image_mobile | image_url: width: 1200 | image_tag: class: 'sss-hero__img sss-hero__img--mobile', widths: '600, 900, 1200', sizes: '100vw', loading: loading, fetchpriority: priority, alt: '', style: block.settings.focal }}
             {%- endif -%}
-            {{ block.settings.image | image_url: width: 2800 | image_tag: class: 'sss-hero__img', widths: '750, 1100, 1500, 2000, 2800', sizes: '100vw', loading: loading, fetchpriority: priority, alt: '', style: block.settings.focal }}
+            {%- liquid
+              assign img_sizes = '100vw'
+              if block.settings.image_2 != blank
+                assign img_sizes = '(min-width: 750px) 50vw, 100vw'
+              endif
+            -%}
+            {{ block.settings.image | image_url: width: 2800 | image_tag: class: 'sss-hero__img', widths: '750, 1100, 1500, 2000, 2800', sizes: img_sizes, loading: loading, fetchpriority: priority, alt: '', style: block.settings.focal }}
+            {%- if block.settings.image_2 != blank -%}
+              {{ block.settings.image_2 | image_url: width: 1600 | image_tag: class: 'sss-hero__img sss-hero__img--second', widths: '750, 1100, 1600', sizes: '50vw', loading: 'lazy', alt: '', style: block.settings.focal }}
+            {%- endif -%}
           {%- else -%}
             {{ 'hero-apparel-1' | placeholder_svg_tag: 'sss-hero__img' }}
           {%- endif -%}
@@ -140,6 +149,15 @@
   .sss-hero__img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 7s ease-out; }
   .sss-hero__slide[data-active] .sss-hero__img { transform: scale(1); }
   .sss-hero__img--mobile { display: none; }
+
+  /* Two photos side by side on desktop: product photos are square/portrait, so a single photo
+     stretched across a wide banner crops heads and prints. Phones show only the first photo. */
+  .sss-hero__media--duo { display: grid; grid-template-columns: 1fr 1fr; }
+  .sss-hero__media--duo .sss-hero__img { min-width: 0; }
+  @media (max-width: 749px) {
+    .sss-hero__media--duo { display: block; }
+    .sss-hero__img--second { display: none; }
+  }
 
   @media (max-width: 749px) {
     .sss-hero__img--mobile { display: block; }
@@ -279,13 +297,15 @@
       "name": "Slide",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image_2", "label": "Second image (desktop)", "info": "Shown beside the first image on larger screens. Use it for square or portrait photos so they are not cropped." },
         { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
         {
           "type": "select", "id": "focal", "label": "Image focus", "default": "object-position: center",
           "options": [
             { "value": "object-position: center", "label": "Centre" },
             { "value": "object-position: center top", "label": "Top" },
-            { "value": "object-position: center 30%", "label": "Upper third" }
+            { "value": "object-position: center 30%", "label": "Upper third" },
+            { "value": "object-position: center 15%", "label": "Near top" }
           ]
         },
         {

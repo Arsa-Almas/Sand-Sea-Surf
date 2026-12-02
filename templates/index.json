@@ -16,7 +16,8 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/st-ives-fleece-cream-1.jpg",
-            "focal": "object-position: center 30%",
+            "image_2": "shopify://shop_images/st-ives-fleece-black-1.jpg",
+            "focal": "object-position: center 15%",
             "align": "center",
             "label": "New in · St Ives Fleece",
             "heading": "Made for the Cornish coast",
@@ -32,8 +33,9 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/st-ives-hoodie-green-back.jpg",
-            "focal": "object-position: center top",
-            "align": "left",
+            "image_2": "shopify://shop_images/st-ives-hoodie-sand-back.jpg",
+            "focal": "object-position: center 30%",
+            "align": "center",
             "label": "Own label",
             "heading": "The harbour, on your back",
             "text": "Our St Ives hoodies carry a sun-and-wave arch print inspired by the view from the harbour.",
@@ -48,7 +50,8 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/tie-dye-sunset-hoodie.jpg",
-            "focal": "object-position: center top",
+            "image_2": "shopify://shop_images/tie-dye-blue-hoodie.jpg",
+            "focal": "object-position: center 15%",
             "align": "center",
             "label": "Tie dye",
             "heading": "Sunset colours, every day",
