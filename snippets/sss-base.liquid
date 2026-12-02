@@ -223,8 +223,56 @@
   /* Announcement bar: slightly roomier, softer text */
   .announcement-bar__message { letter-spacing: 0.14em; }
 
+  /* Search icon: always in the right-hand icon group, just before the account icon. Horizon puts a
+     second copy before the logo on phones / in drawer mode; hide that one and show the right-hand one. */
+  #header-component .search-action--hidden-on-menu { display: none; }
+  #header-component .search-action--hidden-on-drawer { display: flex; }
+
+  /* Phones / drawer layout use the grid 'menu | search | logo | rightA | account+cart': put search in rightA */
+  /* Right slots size to their icons (account + cart need more than one 44px slot); the empty left slot shrinks */
+  #header-component[data-menu-style='drawer'] .header__columns.header__columns {
+    --header-template-columns: var(--header-mobile-bookend) 8px 1fr auto auto;
+  }
+  #header-component[data-menu-style='drawer'] .header__columns .search-action.search-action { grid-area: rightA; justify-self: end; margin-inline: 0 6px; }
+  @media (max-width: 749px) {
+    #header-component .header__columns.header__columns { --header-template-columns: var(--header-mobile-bookend) 8px 1fr auto auto; }
+    #header-component .header__columns .search-action.search-action { grid-area: rightA; justify-self: end; margin-inline: 0 6px; }
+  }
+
   /* Header icons: a touch more breathing room */
   .header-actions { gap: 4px; }
+
+  /* ---------- Desktop header (>= 990px): fuller, clearer bar ---------- */
+  @media (min-width: 990px) {
+    #header-component .header__row--top { box-shadow: 0 1px 0 rgb(15 42 58 / 0.08); }
+    #header-component[data-sticky-state='active'] .header__row--top { box-shadow: 0 6px 24px rgb(15 42 58 / 0.08); }
+    #header-component .header__columns { min-height: 84px; }
+
+    .header-logo:not(:has(img)) > span { font-size: 1.75rem; }
+
+    /* Menu: medium weight, wider tracking, visible caret on items with a dropdown */
+    .menu-list__link { font-weight: 500; letter-spacing: 0.08em; }
+    .menu-list__trigger { padding-inline-end: 14px; }
+    .menu-list__list-item:has(.menu-list__trigger) { margin-inline-end: 12px; }
+    .menu-list__disclosure { opacity: 0.6; inset-inline-start: calc(100% - 12px); }
+    .menu-list__list-item:hover .menu-list__disclosure { opacity: 1; }
+
+    /* Dropdown: sub-categories as image tiles with clear labels */
+    .mega-menu__link { font-weight: 500; letter-spacing: 0.02em; }
+    .mega-menu__link--parent { font-family: var(--font-heading--family); font-size: 1.25rem; letter-spacing: 0; text-transform: none; }
+    .mega-menu__link:has(.mega-menu__link-image) { gap: 10px; }
+    .mega-menu__link-image,
+    .mega-menu__link-image img { border-radius: 12px; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 20%; }
+  }
+
+  /* Narrow desktops: tighter menu tracking so all links fit */
+  @media (min-width: 990px) and (max-width: 1419px) {
+    .menu-list__link { letter-spacing: 0.04em; }
+  }
+
+  @media (min-width: 990px) and (max-width: 1199px) {
+    .menu-list__link { font-size: 0.8125rem; letter-spacing: 0.02em; }
+  }
 
   /* Horizon product cards (collection grid, search): calmer typography, sand image backdrop */
   .product-card .card-gallery { background: var(--sss-sand); }
