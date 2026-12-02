@@ -822,7 +822,10 @@ export function setHeaderMenuStyle() {
     window.requestAnimationFrame(() => {
       const overflowList = headerComponent?.querySelector('overflow-list');
       const hasReachedMinimum = overflowList && overflowList.hasAttribute('minimum-reached');
-      headerComponent.dataset.menuStyle = isTouchDevice() || hasReachedMinimum ? 'drawer' : 'menu';
+      // Sand Sea & Surf: touch only forces the drawer on narrower screens. Wide touch screens (touch laptops,
+      // large tablets in landscape, Chrome DevTools' responsive mode) keep the full desktop menu when it fits.
+      const touchNeedsDrawer = isTouchDevice() && window.innerWidth < 1200;
+      headerComponent.dataset.menuStyle = touchNeedsDrawer || hasReachedMinimum ? 'drawer' : 'menu';
     });
   }
 }

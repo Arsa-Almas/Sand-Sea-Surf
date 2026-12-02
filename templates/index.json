@@ -16,8 +16,9 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/st-ives-fleece-cream-1.jpg",
-            "focal": "object-position: center 30%",
-            "align": "center",
+            "wide_image": "shopify://shop_images/hero-fleece.jpg",
+            "focal": "object-position: center 15%",
+            "align": "left",
             "label": "New in · St Ives Fleece",
             "heading": "Made for the Cornish coast",
             "text": "Cosy fleeces, hoodies and beach-ready footwear, designed in St Ives.",
@@ -32,7 +33,8 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/st-ives-hoodie-green-back.jpg",
-            "focal": "object-position: center top",
+            "wide_image": "shopify://shop_images/hero-hoodie-back.jpg",
+            "focal": "object-position: center 30%",
             "align": "left",
             "label": "Own label",
             "heading": "The harbour, on your back",
@@ -48,8 +50,9 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/tie-dye-sunset-hoodie.jpg",
-            "focal": "object-position: center top",
-            "align": "center",
+            "wide_image": "shopify://shop_images/hero-tie-dye.jpg",
+            "focal": "object-position: center 15%",
+            "align": "left",
             "label": "Tie dye",
             "heading": "Sunset colours, every day",
             "text": "Hand-dyed looks in sunset and ocean blue.",
