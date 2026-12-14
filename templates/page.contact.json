@@ -134,7 +134,7 @@
           "type": "question",
           "settings": {
             "question": "How do your sizes fit?",
-            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK sizes. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
+            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK or EU sizes, shown on each product. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
           },
           "blocks": {}
         },

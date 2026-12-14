@@ -236,7 +236,7 @@
                     "body": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Clothing comes in sizes XS to XXL (see the size options above for this item) with a relaxed, roomy fit. Footwear is in UK sizes. Between sizes or unsure? <a href=\"/pages/contact\">Message us</a> and we will help you choose.</p>",
+                        "text": "<p>Clothing comes in sizes XS to XXL (see the size options above for this item) with a relaxed, roomy fit. Footwear is in UK or EU sizes, shown on each product. Between sizes or unsure? <a href=\"/pages/contact\">Message us</a> and we will help you choose.</p>",
                         "width": "100%",
                         "type_preset": "rte"
                       },
@@ -691,7 +691,7 @@
           "type": "question",
           "settings": {
             "question": "How do your sizes fit?",
-            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK sizes. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
+            "answer": "<p>Our clothing comes in sizes XS to XXL (see each product for its sizes). Footwear is in UK or EU sizes, shown on each product. If you are between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we will help you choose.</p>"
           },
           "blocks": {}
         },
